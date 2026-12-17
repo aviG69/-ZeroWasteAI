@@ -1,0 +1,2780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zero Waste Initiative</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1ea15a">
+<meta name="description" content="Smart Zero-Waste School Management System — segregation, composting, recycling, rewards, and impact tracking.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Zero Waste">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f9f5;
+  --bg-panel:rgba(255,255,255,0.72);
+  --bg-panel-2:rgba(233,248,239,0.62);
+  --bg-raised:rgba(255,255,255,0.8);
+  --glass-blur:16px;
+  --border:rgba(30,140,80,0.22);
+  --border-soft:rgba(20,40,30,0.09);
+  --green:#1ea15a;
+  --green-dim:#157a43;
+  --green-glow:rgba(30,161,90,0.25);
+  --teal:#0f8f86;
+  --gold:#b9820f;
+  --text:#132a1e;
+  --text-dim:#5c6f64;
+  --text-faint:#8a9c92;
+  --danger:#d14b4b;
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ---------- AMBIENT ECO BACKGROUND ---------- */
+#ecoBgLayer{
+  position:fixed;inset:0;z-index:-3;
+  background-size:cover;background-position:center;
+  transition:background-image 1.4s ease;
+  filter:saturate(1.2);
+}
+#ecoTint{
+  position:fixed;inset:0;z-index:-2;
+  background:linear-gradient(165deg, rgba(244,249,245,0.5) 0%, rgba(244,249,245,0.72) 45%, rgba(244,249,245,0.9) 100%);
+}
+.glass{
+  background:var(--bg-panel);
+  backdrop-filter:blur(var(--glass-blur)) saturate(150%);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(150%);
+}
+.eco-fact-strip{
+  display:flex;align-items:flex-start;gap:8px;
+  background:rgba(30,161,90,0.1);
+  border:1px solid rgba(30,161,90,0.25);
+  border-radius:12px;
+  padding:10px 13px;
+  margin-top:16px;
+  font-size:12px;
+  color:var(--green-dim);
+  font-style:italic;
+  line-height:1.5;
+  backdrop-filter:blur(6px);
+  animation:factFade .5s ease;
+}
+@keyframes factFade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+::selection{background:var(--green-glow);}
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-thumb{background:#cfe9d8;border-radius:8px;}
+::-webkit-scrollbar-track{background:transparent;}
+a{color:inherit;}
+button{font-family:inherit;}
+
+/* ---------- SPLASH ---------- */
+#splash{
+  position:fixed;inset:0;z-index:100;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:transparent;
+  transition:opacity .6s ease, visibility .6s ease;
+}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none;}
+.splash-panel{
+  background:var(--bg-panel);
+  backdrop-filter:blur(var(--glass-blur)) saturate(150%);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(150%);
+  border:1px solid rgba(255,255,255,0.5);
+  border-radius:24px;
+  padding:44px 40px;
+  display:flex;flex-direction:column;align-items:center;
+  box-shadow:0 20px 60px rgba(10,40,25,0.18);
+  max-width:420px;width:90%;
+}
+.splash-ring{
+  width:118px;height:118px;border-radius:50%;
+  border:2px solid var(--green);
+  box-shadow:0 0 30px var(--green-glow), inset 0 0 20px rgba(30,161,90,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:46px;
+  animation:pulseRing 2.4s ease-in-out infinite;
+  margin-bottom:26px;
+}
+@keyframes pulseRing{
+  0%,100%{box-shadow:0 0 20px var(--green-glow), inset 0 0 14px rgba(30,161,90,0.12);}
+  50%{box-shadow:0 0 44px var(--green-glow), inset 0 0 26px rgba(30,161,90,0.22);}
+}
+.splash-title{font-family:var(--font-display);font-weight:700;font-size:34px;letter-spacing:.3px;}
+.splash-school{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:6px;}
+.splash-sub{color:var(--text-dim);font-size:14px;margin-top:6px;letter-spacing:.4px;text-transform:uppercase;}
+.splash-ring img, .tb-logo img{width:100%;height:100%;object-fit:contain;border-radius:50%;}
+.splash-quote{color:var(--text-faint);font-style:italic;font-size:13px;margin-top:22px;max-width:340px;text-align:center;line-height:1.5;}
+.splash-bar-track{width:280px;height:4px;border-radius:4px;background:#dcefe3;margin-top:34px;overflow:hidden;}
+.splash-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--green-dim),var(--green));transition:width .25s linear;box-shadow:0 0 10px var(--green-glow);}
+.splash-status{margin-top:12px;font-family:var(--font-mono);font-size:12px;color:var(--text-faint);height:16px;}
+
+/* ---------- APP SHELL ---------- */
+#app{display:none;min-height:100vh;grid-template-columns:230px 1fr;}
+#app.show{display:grid;}
+.topbar{
+  grid-column:1/-1;
+  height:60px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px 0 18px;
+  background:rgba(255,255,255,0.7);
+  border-bottom:1px solid var(--border-soft);
+  box-shadow:0 1px 12px rgba(20,60,40,0.05);
+  position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
+}
+.tb-left{display:flex;align-items:center;gap:10px;}
+.tb-logo{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 0 12px var(--green-glow);}
+.tb-title{font-family:var(--font-display);font-weight:700;font-size:16px;line-height:1.1;}
+.tb-school{font-size:9.5px;color:var(--gold);letter-spacing:.6px;text-transform:uppercase;font-weight:700;margin-top:2px;}
+.tb-right{display:flex;align-items:center;gap:18px;font-size:12.5px;color:var(--text-dim);}
+.tb-chip{background:var(--bg-panel-2);border:1px solid var(--border-soft);padding:5px 10px;border-radius:20px;font-family:var(--font-mono);font-size:11.5px;}
+.tb-teacher{color:var(--text);font-weight:600;}
+.tb-logout{cursor:pointer;color:var(--text-dim);border:1px solid var(--border-soft);padding:5px 12px;border-radius:20px;transition:.2s;}
+.tb-logout:hover{color:var(--danger);border-color:var(--danger);}
+
+.sidebar{
+  background:var(--bg-panel);
+  backdrop-filter:blur(var(--glass-blur)) saturate(150%);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(150%);
+  border-right:1px solid var(--border-soft);
+  padding:18px 10px;
+  position:sticky;top:60px;
+  height:calc(100vh - 60px);
+  overflow-y:auto;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 14px;border-radius:10px;margin-bottom:4px;
+  color:var(--text-dim);font-size:13.5px;font-weight:500;
+  cursor:pointer;transition:.15s;border:1px solid transparent;
+}
+.nav-item:hover{background:var(--bg-panel-2);color:var(--text);}
+.nav-item.active{background:linear-gradient(90deg, rgba(30,161,90,0.14), rgba(30,161,90,0.03));color:var(--green);border-color:var(--border);}
+.nav-icon{font-size:16px;width:20px;text-align:center;}
+
+.main{padding:26px 30px 90px 30px;max-width:1180px;}
+.page-title{font-family:var(--font-display);font-size:24px;font-weight:700;margin:0 0 4px 0;}
+.page-sub{color:var(--text-dim);font-size:13.5px;margin:0 0 24px 0;}
+
+/* cards */
+.card{background:var(--bg-panel);backdrop-filter:blur(var(--glass-blur)) saturate(150%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(150%);border:1px solid var(--border-soft);border-radius:var(--radius);padding:18px;}
+.grid-8{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+@media(max-width:900px){.grid-8{grid-template-columns:repeat(2,1fr);}}
+.stat-card{
+  background:linear-gradient(160deg,var(--bg-panel-2),var(--bg-panel));
+  backdrop-filter:blur(var(--glass-blur)) saturate(150%);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(150%);
+  border:1px solid var(--border-soft);border-radius:var(--radius);
+  padding:16px;position:relative;overflow:hidden;
+}
+.stat-card::after{content:"";position:absolute;right:-20px;top:-20px;width:70px;height:70px;border-radius:50%;background:var(--green-glow);opacity:.08;}
+.stat-icon{font-size:20px;}
+.stat-val{font-family:var(--font-mono);font-size:23px;font-weight:700;margin-top:8px;color:var(--green);}
+.stat-label{font-size:11.5px;color:var(--text-dim);margin-top:2px;}
+
+.section-row{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;}
+@media(max-width:900px){.section-row{grid-template-columns:1fr;}}
+.card h3{font-family:var(--font-display);font-size:15px;margin:0 0 14px 0;display:flex;align-items:center;gap:8px;}
+
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{text-align:left;color:var(--text-faint);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:8px 8px;border-bottom:1px solid var(--border-soft);}
+td{padding:10px 8px;border-bottom:1px solid var(--border-soft);}
+tr:last-child td{border-bottom:none;}
+.rank-badge{font-family:var(--font-mono);font-weight:700;}
+.activity-item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border-soft);font-size:12.5px;}
+.activity-item:last-child{border-bottom:none;}
+.pill{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;}
+.pill.green{background:rgba(30,161,90,0.12);color:var(--green);}
+.pill.teal{background:rgba(34,184,176,0.14);color:var(--teal);}
+.pill.gold{background:rgba(242,181,68,0.14);color:var(--gold);}
+
+/* buttons/forms */
+.btn{background:var(--green);color:#04140c;border:none;padding:11px 20px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer;transition:.15s;}
+.btn:hover{background:#28c26a;transform:translateY(-1px);}
+.btn.secondary{background:transparent;border:1px solid var(--border);color:var(--green);}
+.btn.secondary:hover{background:rgba(30,161,90,0.08);}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+label{display:block;font-size:12px;color:var(--text-dim);margin-bottom:6px;font-weight:600;}
+input,select,textarea{
+  width:100%;background:var(--bg-raised);border:1px solid var(--border-soft);color:var(--text);
+  padding:10px 12px;border-radius:9px;font-size:13.5px;font-family:inherit;margin-bottom:16px;
+}
+input:focus,select:focus,textarea:focus{outline:1.5px solid var(--green);border-color:var(--green);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;}
+@media(max-width:700px){.form-grid{grid-template-columns:1fr;}}
+.radio-row{display:flex;gap:16px;margin-bottom:16px;}
+.radio-row label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text);margin:0;}
+.radio-row input{width:auto;margin:0;}
+.multiplier-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(242,181,68,0.1);border:1px solid rgba(242,181,68,0.3);color:var(--gold);padding:8px 14px;border-radius:10px;font-family:var(--font-mono);font-size:12.5px;margin-bottom:16px;}
+
+.act-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 24px;}
+@media(max-width:800px){.act-cards{grid-template-columns:1fr;}}
+.act-card{
+  background:var(--bg-panel-2);border:1.5px solid var(--border-soft);border-radius:16px;padding:22px 18px;
+  cursor:pointer;transition:.18s;text-align:center;
+}
+.act-card:hover{border-color:var(--green);transform:translateY(-3px);}
+.act-card.selected{border-color:var(--green);background:linear-gradient(160deg,rgba(30,161,90,0.1),var(--bg-panel-2));box-shadow:0 0 24px rgba(30,161,90,0.12);}
+.act-card .ic{font-size:34px;}
+.act-card h4{font-family:var(--font-display);margin:12px 0 6px;font-size:15px;}
+.act-card p{font-size:12px;color:var(--text-dim);line-height:1.5;margin:0;}
+
+/* live calculator floating panel */
+#calc-panel{
+  position:fixed;right:24px;bottom:24px;width:230px;
+  background:linear-gradient(160deg,var(--bg-panel-2),var(--bg-panel));
+  border:1px solid var(--border);border-radius:16px;padding:16px;
+  box-shadow:0 10px 34px rgba(20,60,40,0.14), 0 0 0 1px rgba(30,161,90,0.05);
+  font-family:var(--font-mono);z-index:40;transition:.2s;
+}
+#calc-panel.collapsed{width:auto;padding:10px 14px;}
+#calc-panel.collapsed .calc-body{display:none;}
+.calc-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:var(--font-body);font-weight:700;font-size:12px;letter-spacing:.3px;color:var(--green);}
+.calc-row{display:flex;justify-content:space-between;font-size:12px;margin-top:9px;color:var(--text-dim);}
+.calc-row span:last-child{color:var(--text);}
+.calc-final{margin-top:10px;padding-top:10px;border-top:1px solid var(--border-soft);display:flex;justify-content:space-between;font-size:16px;font-weight:700;color:var(--green);}
+.calc-divider{margin:10px 0;border-top:1px dashed var(--border-soft);}
+
+/* leaderboard */
+.medal{font-size:16px;}
+.progress-track{background:#e2f1e7;border-radius:8px;height:6px;overflow:hidden;margin-top:4px;width:120px;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--green-dim),var(--green));}
+
+/* rewards */
+.unlock-banner{background:linear-gradient(120deg,rgba(185,130,15,0.10),rgba(30,161,90,0.08));border:1px solid rgba(185,130,15,0.3);border-radius:14px;padding:16px 20px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.reward-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(max-width:800px){.reward-cards{grid-template-columns:1fr 1fr;}}
+.reward-card{background:var(--bg-panel-2);border:1px solid var(--border-soft);border-radius:14px;padding:16px;text-align:center;}
+.reward-card .ic{font-size:26px;}
+.reward-card h4{font-size:13px;margin:8px 0 4px;font-family:var(--font-display);}
+.reward-card p{font-size:11px;color:var(--text-dim);margin:0 0 10px;min-height:30px;}
+
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
+.badge-chip{background:var(--bg-raised);border:1px solid var(--border-soft);padding:6px 12px;border-radius:20px;font-size:11.5px;display:flex;align-items:center;gap:6px;}
+.badge-chip.locked{opacity:.3;}
+
+/* modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(20,40,30,0.35);backdrop-filter:blur(3px);z-index:60;display:flex;align-items:center;justify-content:center;}
+.badge-fullscreen{position:fixed;inset:0;z-index:200;background:rgba(15,35,25,0.72);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;cursor:pointer;animation:fadeInBg .3s ease;}
+.badge-fullscreen .inner{background:#fff;border:2px solid var(--gold);border-radius:24px;padding:44px 54px;text-align:center;box-shadow:0 30px 90px rgba(10,30,20,0.35);animation:popIn .45s cubic-bezier(.22,1.4,.4,1);max-width:90vw;}
+.badge-fullscreen .icon{font-size:80px;display:inline-block;animation:bounceIcon 1.1s ease-in-out infinite;}
+.badge-fullscreen h2{font-family:var(--font-display);font-size:26px;margin:12px 0 4px;color:var(--text);}
+.badge-fullscreen .bname{color:var(--gold);font-weight:800;font-size:20px;font-family:var(--font-display);}
+.badge-fullscreen p{color:var(--text-dim);max-width:360px;font-size:13px;line-height:1.55;margin:12px auto 0;}
+@keyframes fadeInBg{from{opacity:0;}to{opacity:1;}}
+@keyframes popIn{from{transform:scale(.7);opacity:0;}to{transform:scale(1);opacity:1;}}
+@keyframes bounceIcon{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.info-label{color:var(--green);font-weight:700;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px;}
+.info-label:hover{color:var(--green-dim);}
+.modal{background:var(--bg-panel);backdrop-filter:blur(var(--glass-blur)) saturate(150%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(150%);border:1px solid var(--border);border-radius:16px;padding:26px;width:380px;max-width:90vw;box-shadow:0 20px 60px rgba(20,50,35,0.18);}
+.modal h3{font-family:var(--font-display);margin-top:0;}
+.modal-close-x{float:right;cursor:pointer;color:var(--text-dim);font-size:18px;}
+
+/* charts */
+.bar-chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:10px;}
+.bar-chart .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
+.bar-fill{width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--green),var(--green-dim));min-height:2px;transition:height .5s ease;}
+.bar-col span{font-size:10px;color:var(--text-faint);margin-top:6px;}
+.bar-col strong{font-size:10px;color:var(--text-dim);font-family:var(--font-mono);}
+.donut-wrap{display:flex;align-items:center;gap:20px;}
+.donut{width:110px;height:110px;border-radius:50%;flex-shrink:0;}
+.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;}
+
+.report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;}
+@media(max-width:800px){.report-grid{grid-template-columns:1fr 1fr;}}
+.report-type{background:var(--bg-panel-2);border:1px solid var(--border-soft);border-radius:12px;padding:14px;font-size:12.5px;cursor:pointer;transition:.15s;}
+.report-type:hover{border-color:var(--green);}
+.report-type.active{border-color:var(--green);background:rgba(30,161,90,0.08);}
+
+.empty-state{text-align:center;padding:40px 10px;color:var(--text-faint);font-size:13px;}
+.viewer-banner{display:flex;align-items:center;gap:6px;background:rgba(242,181,68,0.1);border:1px solid rgba(242,181,68,0.3);color:var(--gold);padding:10px 14px;border-radius:10px;font-size:12.5px;margin-bottom:18px;flex-wrap:wrap;}
+.mode-chip{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;font-size:11.5px;font-weight:700;font-family:var(--font-mono);}
+.mode-chip.viewer{background:rgba(242,181,68,0.14);color:var(--gold);border:1px solid rgba(242,181,68,0.3);}
+.mode-chip.editor{background:rgba(30,161,90,0.14);color:var(--green);border:1px solid var(--border);}
+#accessGate{position:fixed;inset:0;z-index:99;display:none;flex-direction:column;align-items:center;justify-content:center;background:transparent;}
+#accessGate.show{display:flex;}
+.gate-card{background:var(--bg-panel);backdrop-filter:blur(var(--glass-blur)) saturate(150%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(150%);border:1px solid rgba(255,255,255,0.5);border-radius:18px;padding:34px 30px;max-width:380px;width:90%;box-shadow:0 10px 34px rgba(20,60,40,0.15);text-align:center;}
+.gate-title{font-family:var(--font-display);font-weight:700;font-size:20px;margin-bottom:4px;}
+.gate-sub{color:var(--text-dim);font-size:13px;margin-bottom:22px;}
+.gate-options{display:flex;flex-direction:column;gap:12px;}
+.gate-btn{border:1.5px solid var(--border-soft);background:var(--bg-panel-2);border-radius:12px;padding:16px;cursor:pointer;transition:.15s;text-align:left;}
+.gate-btn:hover{border-color:var(--green);transform:translateY(-1px);}
+.gate-btn .gt-title{font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;}
+.gate-btn .gt-desc{font-size:11.5px;color:var(--text-dim);margin-top:4px;}
+.gate-pw-wrap{display:none;margin-top:14px;text-align:left;}
+.gate-pw-wrap.show{display:block;}
+.helper{font-size:11.5px;color:var(--text-faint);margin-top:-10px;margin-bottom:16px;}
+.about-body p{color:var(--text-dim);font-size:13.5px;line-height:1.7;}
+.toast{position:fixed;top:74px;right:24px;background:var(--bg-panel-2);backdrop-filter:blur(var(--glass-blur)) saturate(150%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(150%);border:1px solid var(--green);color:var(--green);padding:12px 18px;border-radius:10px;font-size:13px;font-weight:600;z-index:80;box-shadow:0 8px 24px rgba(20,50,35,0.15);animation:toastIn .25s ease;}
+@keyframes toastIn{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+
+/* auth gate */
+#authGate{position:fixed;inset:0;z-index:99;display:none;flex-direction:column;align-items:center;justify-content:center;background:transparent;overflow-y:auto;padding:30px 0;}
+#authGate.show{display:flex;}
+.auth-card{background:var(--bg-panel);backdrop-filter:blur(var(--glass-blur)) saturate(150%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(150%);border:1px solid rgba(255,255,255,0.5);border-radius:18px;padding:32px 30px;max-width:420px;width:90%;box-shadow:0 10px 34px rgba(20,60,40,0.15);}
+.auth-title{font-family:var(--font-display);font-weight:700;font-size:19px;margin-bottom:4px;text-align:center;}
+.auth-sub{color:var(--text-dim);font-size:12.5px;margin-bottom:20px;text-align:center;}
+.auth-error{background:rgba(209,75,75,0.1);border:1px solid rgba(209,75,75,0.3);color:var(--danger);font-size:12px;padding:8px 12px;border-radius:8px;margin:-6px 0 14px;display:none;}
+.auth-error.show{display:block;}
+.auth-switch{text-align:center;font-size:12.5px;color:var(--text-dim);margin-top:4px;}
+.auth-switch a{color:var(--green);font-weight:600;cursor:pointer;text-decoration:underline;}
+.vendor-status{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;}
+.vendor-status.confirmed{background:rgba(30,161,90,0.12);color:var(--green);}
+.vendor-status.unconfirmed{background:rgba(209,75,75,0.1);color:var(--danger);}
+.pwa-status.online{color:var(--green);}
+.pwa-status.offline{color:var(--danger);}
+
+/* canteen quick-entry counters */
+.counter-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--border-soft);}
+.counter-row:last-of-type{border-bottom:none;}
+.counter-label{font-size:13.5px;font-weight:500;}
+.counter-control{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.counter-btn{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg-panel-2);color:var(--green-dim);font-size:19px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;user-select:none;}
+.counter-btn:hover{background:rgba(30,161,90,0.14);border-color:var(--green);}
+.counter-btn:disabled{opacity:.4;cursor:not-allowed;}
+.counter-input{width:64px;text-align:center;font-family:var(--font-mono);font-weight:700;font-size:15px;padding:8px 4px;margin:0;}
+</style>
+</head>
+<body>
+
+<!-- AMBIENT ECO BACKGROUND (changes on every load) -->
+<div id="ecoBgLayer"></div>
+<div id="ecoTint"></div>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-panel">
+    <div class="splash-ring" id="splashRing">♻</div>
+    <div class="splash-title">Zero Waste Initiative</div>
+    <div class="splash-school" id="splashSchoolName">Zero Waste Initiative</div>
+    <div class="splash-sub">Smart Zero-Waste School Management System</div>
+    <div class="splash-quote" id="splashQuote">"Every Piece of Waste is a Resource Waiting to be Managed."</div>
+    <div class="splash-bar-track"><div class="splash-bar-fill" id="splashBar"></div></div>
+    <div class="splash-status" id="splashStatus">Initializing User Interface...</div>
+  </div>
+</div>
+
+<!-- AUTH GATE (school sign up / log in) -->
+<div id="authGate">
+  <div class="auth-card">
+    <div id="authGateBody"></div>
+    <div class="eco-fact-strip" id="authEcoFact">🌍 Loading a fact...</div>
+  </div>
+</div>
+
+<!-- ACCESS GATE -->
+<div id="accessGate">
+  <div class="gate-card">
+    <div class="gate-title">Choose Access Mode</div>
+    <div class="gate-sub" id="accessGateSchoolName">Zero Waste Initiative</div>
+    <div class="gate-options">
+      <div class="gate-btn" onclick="enterAsViewer()">
+        <div class="gt-title">👁 Continue as Viewer</div>
+        <div class="gt-desc">No password needed. Browse dashboards, reports, and logs — nothing can be added or changed.</div>
+      </div>
+      <div class="gate-btn" onclick="showGatePassword()">
+        <div class="gt-title">🔑 Continue as Editor</div>
+        <div class="gt-desc">Requires the editor password. Full access to log activities, deliveries, and settings.</div>
+      </div>
+    </div>
+    <div class="gate-pw-wrap" id="gatePwWrap">
+      <label>Editor Password</label>
+      <input type="password" id="gate_pw_input" placeholder="Enter password" onkeydown="if(event.key==='Enter')enterAsEditor('gate_pw_input')">
+      <button class="btn" style="width:100%;" onclick="enterAsEditor('gate_pw_input')">Unlock Editor Access</button>
+    </div>
+    <div class="eco-fact-strip" id="gateEcoFact">🌍 Loading a fact...</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="tb-logo" id="tbLogo">♻</div>
+      <div>
+        <div class="tb-title">Zero Waste Initiative</div>
+        <div class="tb-school" id="tbSchoolName">Zero Waste Initiative</div>
+      </div>
+    </div>
+    <div class="tb-right">
+      <span class="tb-chip pwa-status" id="pwaOnlineChip">🟢 Online</span>
+      <button class="tb-chip" id="pwaInstallBtn" onclick="triggerPwaInstall()" style="display:none;cursor:pointer;border:none;">⬇ Install App</button>
+      <span class="tb-chip" id="tbPresence" onclick="openPresenceModal()" style="cursor:pointer;">👥 …</span>
+      <span class="tb-chip" id="tbDate">--</span>
+      <span class="tb-chip" id="tbTime">--</span>
+      <span class="mode-chip" id="tbModeChip" onclick="openEditorSwitchModal()" style="cursor:pointer;">👁 Viewer</span>
+      <span class="tb-teacher" id="tbTeacher">Teacher</span>
+      <span>🔔</span>
+      <span class="tb-logout" onclick="doLogout()">Logout</span>
+    </div>
+  </div>
+  <div class="sidebar" id="sidebar"></div>
+  <div class="main" id="main"></div>
+</div>
+
+<div id="calc-panel" style="display:none;">
+  <div class="calc-head" onclick="toggleCalc()"><span>⚡ LIVE CALCULATOR</span><span id="calcToggleIcon">▾</span></div>
+  <div class="calc-body">
+    <div class="calc-row"><span>Base Points</span><span id="calcBase">0</span></div>
+    <div class="calc-row"><span>Bonus</span><span id="calcBonus">0</span></div>
+    <div class="calc-row"><span>Class Multiplier</span><span id="calcMult">×1.00</span></div>
+    <div class="calc-row"><span>Badge Bonus</span><span id="calcBadgeMult">+0.00×</span></div>
+    <div class="calc-row"><span>Grace/Penalty</span><span id="calcTrend" style="cursor:help;">+0</span></div>
+    <div class="calc-final"><span>Final Score</span><span id="calcFinal">0</span></div>
+    <div class="calc-divider"></div>
+    <div class="calc-row"><span>Current Class Total</span><span id="calcClassTotal">0</span></div>
+    <div class="calc-row"><span>School Total</span><span id="calcSchoolTotal">0</span></div>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<!-- Firebase (compat build — plain <script> tags, runs synchronously so
+     window.firebase is ready before the inline app script below executes) -->
+<script src="https://www.gstatic.com/firebasejs/12.17.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.17.1/firebase-database-compat.js"></script>
+
+<!-- EmailJS (sends the vendor-order email straight from the browser — no
+     backend, no Firebase Cloud Function, no billing plan needed. Free tier:
+     200 emails/month. Sign up free at https://www.emailjs.com — see the
+     EMAILJS_CONFIG note below for what to paste in. ) -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+/* ============ OFFLINE STORAGE SHIM (PWA fallback + Firebase backend) ============
+   window.storage is provided natively when this runs inside Claude's
+   artifact sandbox — that native bridge is always used first and is never
+   touched here.
+   When the app is installed/opened as a standalone PWA (outside claude.ai),
+   that bridge doesn't exist, so this shim takes over:
+     - "shared" data (school-account, school-data, school-logo,
+       impact-settings, presence) is backed by Firebase Realtime Database, so
+       every device/browser for a school reads and writes the same live data.
+     - "personal" data (e.g. this device's saved teacher name) stays in
+       IndexedDB — there's no reason to sync that across devices.
+     - If the database is unreachable (offline, or the SDK failed to load),
+       every operation automatically falls back to the local IndexedDB copy,
+       so the app keeps working offline; it just won't sync until back
+       online. */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCByB3eoC_m8_jAfhtUmVQBmjfkM2193BU",
+  authDomain: "zero-waste-initiative.firebaseapp.com",
+  databaseURL: "https://zero-waste-initiative-default-rtdb.firebaseio.com",
+  projectId: "zero-waste-initiative",
+  storageBucket: "zero-waste-initiative.firebasestorage.app",
+  messagingSenderId: "280517482663",
+  appId: "1:280517482663:web:7a0e20f49dd1c09ca5e382"
+};
+(function(){
+  if (window.storage) return; // native Claude storage already present — don't touch it
+  const DB_NAME = 'zwi-pwa-storage', STORE = 'kv';
+  function openDB(){
+    return new Promise((resolve,reject)=>{
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = ()=>{ req.result.createObjectStore(STORE); };
+      req.onsuccess = ()=>resolve(req.result);
+      req.onerror = ()=>reject(req.error);
+    });
+  }
+  async function store(mode){
+    const db = await openDB();
+    return db.transaction(STORE, mode).objectStore(STORE);
+  }
+  const idbStorage = {
+    async get(key, shared=false){
+      const s = await store('readonly');
+      const ns = (shared?'shared:':'personal:')+key;
+      return new Promise((resolve,reject)=>{
+        const req = s.get(ns);
+        req.onsuccess = ()=> resolve(req.result===undefined ? null : {key, value:req.result, shared:!!shared});
+        req.onerror = ()=> reject(req.error);
+      });
+    },
+    async set(key, value, shared=false){
+      const s = await store('readwrite');
+      const ns = (shared?'shared:':'personal:')+key;
+      return new Promise((resolve,reject)=>{
+        const req = s.put(value, ns);
+        req.onsuccess = ()=> resolve({key, value, shared:!!shared});
+        req.onerror = ()=> reject(req.error);
+      });
+    },
+    async delete(key, shared=false){
+      const s = await store('readwrite');
+      const ns = (shared?'shared:':'personal:')+key;
+      return new Promise((resolve,reject)=>{
+        const req = s.delete(ns);
+        req.onsuccess = ()=> resolve({key, deleted:true, shared:!!shared});
+        req.onerror = ()=> reject(req.error);
+      });
+    },
+    async list(prefix='', shared=false){
+      const s = await store('readonly');
+      const nsPrefix = shared?'shared:':'personal:';
+      const fullPrefix = nsPrefix+prefix;
+      return new Promise((resolve,reject)=>{
+        const keys = [];
+        const req = s.openCursor();
+        req.onsuccess = (e)=>{
+          const cur = e.target.result;
+          if(cur){
+            const k = String(cur.key);
+            if(k.startsWith(fullPrefix)) keys.push(k.slice(nsPrefix.length));
+            cur.continue();
+          } else resolve({keys, prefix, shared:!!shared});
+        };
+        req.onerror = ()=> reject(req.error);
+      });
+    }
+  };
+
+  /* ---- Try to stand up Realtime Database for the "shared" side of storage ---- */
+  let rtdb = null;
+  try{
+    if (typeof firebase !== 'undefined') {
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      rtdb = firebase.database();
+    }
+  }catch(e){ rtdb = null; }
+
+  if (!rtdb){
+    // Firebase SDK didn't load (offline on first visit, blocked, etc.) — pure local fallback.
+    window.storage = idbStorage;
+    return;
+  }
+
+  const sharedRef = ()=> rtdb.ref('shared');
+  window.storage = {
+    async get(key, shared=false){
+      if(!shared) return idbStorage.get(key, false);
+      try{
+        const snap = await sharedRef().child(key).once('value');
+        if(!snap.exists()) return null;
+        return {key, value: snap.val().value, shared:true};
+      }catch(e){ return idbStorage.get(key, true); } // offline — read last-synced local copy
+    },
+    async set(key, value, shared=false){
+      if(!shared) return idbStorage.set(key, value, false);
+      try{
+        await sharedRef().child(key).set({value, updatedAt: firebase.database.ServerValue.TIMESTAMP});
+        idbStorage.set(key, value, true).catch(()=>{}); // mirror locally so offline reads stay fresh
+        return {key, value, shared:true};
+      }catch(e){ return idbStorage.set(key, value, true); } // offline — write locally only, sync isn't retried automatically
+    },
+    async delete(key, shared=false){
+      if(!shared) return idbStorage.delete(key, false);
+      try{
+        await sharedRef().child(key).remove();
+        idbStorage.delete(key, true).catch(()=>{});
+        return {key, deleted:true, shared:true};
+      }catch(e){ return idbStorage.delete(key, true); }
+    },
+    async list(prefix='', shared=false){
+      if(!shared) return idbStorage.list(prefix, false);
+      try{
+        // prefix may itself contain a path (e.g. 'schools/9998887776/presence:') —
+        // split off everything before the last '/' as the location to query,
+        // and treat only the remainder as the key-prefix filter at that location.
+        const idx = prefix.lastIndexOf('/');
+        const pathPart = idx>=0 ? prefix.slice(0, idx) : '';
+        const leafPrefix = idx>=0 ? prefix.slice(idx+1) : prefix;
+        const ref = pathPart ? sharedRef().child(pathPart) : sharedRef();
+        const snap = await ref.orderByKey().startAt(leafPrefix).endAt(leafPrefix + '\uf8ff').once('value');
+        const keys = [];
+        snap.forEach(child => { keys.push((pathPart ? pathPart+'/' : '') + child.key); });
+        return {keys, prefix, shared:true};
+      }catch(e){ return idbStorage.list(prefix, true); }
+    }
+  };
+})();
+
+/* ============ CONSTANTS ============ */
+const CLASSES = [
+  {name:'VI', mult:1.30},{name:'VII', mult:1.25},{name:'VIII', mult:1.20},
+  {name:'IX', mult:1.15},{name:'X', mult:1.10},{name:'XI', mult:1.05},{name:'XII', mult:1.00}
+];
+const SECTIONS = ['A','B','C'];
+const REWARD_THRESHOLD = 500;
+const RECYCLE_OPTIONS = ['Plastic Brick','Plastic Tile','Eco Bench','Garden Border','Sent to Authorized Recycler','Stored for Future Processing','Educational Model','Art Project','Other'];
+const PLASTIC_TYPES = ['PET — Bottles','HDPE — Containers/Cans','LDPE — Bags & Wrappers','PP — Caps & Containers','PVC','Mixed Plastic','Multi-layer Packaging','Other'];
+const COMPOST_METHODS = ['Compost Pit','Composting Bin','Vermicomposting','Other'];
+const REWARDS_CATALOG = [
+  {id:'games', icon:'🎮', name:'Extra Games Period', desc:'An additional games period for the whole class.', needsForm:true},
+  {id:'tree', icon:'🌳', name:'Tree Plantation Session', desc:'Plant trees together on campus grounds.'},
+  {id:'art', icon:'🎨', name:'Eco-Art Workshop', desc:'A hands-on workshop making art from waste.'},
+  {id:'doc', icon:'🎬', name:'Environmental Documentary Period', desc:'Watch and discuss an environmental film.'},
+  {id:'library', icon:'📚', name:'Library Reading Hour', desc:'An extra hour of free reading time.'},
+  {id:'lab', icon:'🔬', name:'Sustainability Lab Session', desc:'Hands-on session in the sustainability lab.'}
+];
+const BADGES = [
+  {id:'beginner', icon:'🌱', name:'Eco Beginner', desc:'Awarded after a class logs at least 5 waste-management activities.', test:s=>s.entryCount>=5},
+  {id:'recycler', icon:'♻', name:'Recycling Expert', desc:'Awarded for recycling over 150 kg of plastic into reusable products.', test:s=>s.plasticRecycled>=150},
+  {id:'compost', icon:'🌿', name:'Compost Champion', desc:'Awarded for composting over 150 kg of organic waste.', test:s=>s.organic>=150},
+  {id:'guardian', icon:'🔄', name:'Plastic Guardian', desc:'Awarded for diverting over 300 kg of plastic from landfill.', test:s=>s.plastic>=300},
+  {id:'champion', icon:'🏆', name:'Eco Champion', desc:'Awarded for crossing 3,000 lifetime sustainability points.', test:s=>s.lifetimePoints>=3000},
+  {id:'leader', icon:'🌍', name:'Zero-Waste Leader', desc:'Awarded for crossing 6,000 lifetime points — the highest recognition in the program.', test:s=>s.lifetimePoints>=6000},
+];
+const BADGE_MULTIPLIER_STEP = 0.05;
+const NAV = [
+  {id:'dashboard', icon:'🏠', label:'Dashboard'},
+  {id:'entry', icon:'📝', label:'New Activity Entry'},
+  {id:'segregation', icon:'♻', label:'Waste Segregation'},
+  {id:'organic', icon:'🌱', label:'Organic Waste Management'},
+  {id:'canteen', icon:'🍽', label:'Canteen Waste Log'},
+  {id:'delivery', icon:'🚚', label:'Plastic Delivery'},
+  {id:'recycling', icon:'🔄', label:'Plastic Recycling'},
+  {id:'leaderboard', icon:'🏆', label:'Leaderboard'},
+  {id:'rewards', icon:'🎁', label:'Rewards'},
+  {id:'reports', icon:'📊', label:'Reports & Analytics'},
+  {id:'settings', icon:'⚙', label:'Settings'},
+  {id:'about', icon:'ℹ️', label:'About'},
+];
+
+/* ============ STATE ============ */
+let state = { entries: [], redemptions: [], badgeRedemptions: [], rankSnapshots: {}, deliveries: [], vendors: [], orders: [], canteenLogs: [] };
+let currentView = 'dashboard';
+let entryStep = 1;
+let entryStudent = {};
+let entryActivity = null;
+let calcCollapsed = false;
+let teacherName = 'Teacher';
+let currentLogoDataUrl = null;
+let impactSettings = { bottleWeightG: 25, co2PerBottleG: 82, waterPerKgL: 20, co2PerTreeKg: 21, manurePricePerKgINR: 8, wrapperWeightG: 8, tetraPackWeightG: 20, cupWeightG: 12 };
+let sessionId = 's'+Date.now()+Math.random().toString(36).slice(2,8);
+let appMode = null; // 'viewer' | 'editor'
+const EDITOR_PASSWORD = 'KV@2026'; // fallback only, for accounts registered before schools set their own editor password
+let currentSchoolMobile = null; // this device's registered school, used to namespace all shared Firebase data so schools never see each other's data
+
+/* ============ ECO FACTS (rotates — never repeats twice in a row, never sticks to one spot) ============ */
+// Replace/extend this list with your own facts any time — every screen below pulls from this single array.
+const ECO_FACTS = [
+  "Recycling one tonne of paper saves about 17 trees and 26,000 litres of water.",
+  "A single plastic bottle can take up to 450 years to fully decompose in a landfill.",
+  "Composting food scraps can cut a school's landfill waste by nearly 30%.",
+  "Recycling aluminium uses about 95% less energy than making it from raw ore.",
+  "Every tonne of plastic recycled saves roughly 5,774 kWh of energy.",
+  "Food waste rotting in landfills produces methane, a gas over 25x more potent than CO2.",
+  "India generates over 62 million tonnes of solid waste every year — segregation at source is the first fix.",
+  "Sorting waste at the source can boost recycling efficiency by more than 50%.",
+  "One mature tree can absorb about 21 kg of CO2 every year.",
+  "Vermicomposting with earthworms can turn kitchen waste into rich manure in 45–60 days.",
+  "Switching off a classroom fan for one hour a day saves enough energy to charge dozens of phones.",
+  "Reusing a cloth bag just 11 times offsets the environmental cost of making it.",
+  "Glass can be recycled endlessly without ever losing quality or purity.",
+  "E-waste is the fastest-growing waste stream on Earth, growing by millions of tonnes a year.",
+  "A single dripping tap can waste over 15 litres of water a day.",
+  "Rooftop rainwater harvesting at a school can recharge thousands of litres of groundwater each monsoon.",
+  "Plastic straws and cutlery can take 200+ years to break down in the environment.",
+  "Composting organic waste returns nutrients to soil instead of releasing greenhouse gases in a landfill.",
+  "Every kilogram of PET plastic recycled saves roughly 1.5–2.5 kg of CO2 emissions.",
+  "Schools that track their zero-waste impact typically cut landfill waste by over 60% within a year.",
+  "Mixed waste sent to landfill loses nearly all its recycling value — clean segregation is what makes recycling possible.",
+  "Pollinators like bees support close to a third of the food we eat — protecting green spaces protects them too.",
+  "Collected plastic can be upcycled into eco-bricks, garden borders, and even benches.",
+  "The average student generates close to half a kilogram of school-day waste — small daily choices add up fast.",
+  "A shaded compost pit needs no electricity and can process organic waste in just a few weeks."
+];
+let ecoFactBag = [];
+function nextEcoFact(){
+  if(!ecoFactBag.length){ ecoFactBag = ECO_FACTS.map((_,i)=>i).sort(()=>Math.random()-0.5); }
+  return ECO_FACTS[ecoFactBag.pop()];
+}
+function paintEcoFact(id){
+  const el = document.getElementById(id);
+  if(el) el.textContent = '🌍 ' + nextEcoFact();
+}
+function refreshEcoFacts(){
+  ['splashQuote','authEcoFact','gateEcoFact'].forEach(id=>{ if(document.getElementById(id)) paintEcoFact(id); });
+}
+
+/* ============ AMBIENT ECO BACKGROUND (changes on every open) ============ */
+const ECO_BACKDROPS = [
+  'radial-gradient(38% 46% at 12% 15%, rgba(46,166,98,0.85) 0%, rgba(46,166,98,0) 70%), radial-gradient(45% 50% at 85% 12%, rgba(20,120,90,0.8) 0%, rgba(20,120,90,0) 70%), radial-gradient(55% 60% at 25% 85%, rgba(180,200,70,0.6) 0%, rgba(180,200,70,0) 70%), radial-gradient(50% 55% at 90% 80%, rgba(15,90,70,0.75) 0%, rgba(15,90,70,0) 70%), linear-gradient(160deg,#0d3d26,#1c6b45)',
+  'radial-gradient(45% 50% at 15% 20%, rgba(15,143,134,0.85) 0%, rgba(15,143,134,0) 70%), radial-gradient(40% 45% at 85% 15%, rgba(30,161,90,0.8) 0%, rgba(30,161,90,0) 70%), radial-gradient(55% 60% at 20% 85%, rgba(11,90,110,0.7) 0%, rgba(11,90,110,0) 70%), radial-gradient(50% 55% at 88% 82%, rgba(185,130,15,0.45) 0%, rgba(185,130,15,0) 70%), linear-gradient(150deg,#08322f,#0f5c4d)',
+  'radial-gradient(42% 48% at 18% 18%, rgba(185,130,15,0.5) 0%, rgba(185,130,15,0) 70%), radial-gradient(45% 50% at 82% 12%, rgba(46,166,98,0.85) 0%, rgba(46,166,98,0) 70%), radial-gradient(55% 60% at 22% 88%, rgba(20,120,90,0.75) 0%, rgba(20,120,90,0) 70%), radial-gradient(48% 55% at 88% 85%, rgba(15,90,70,0.7) 0%, rgba(15,90,70,0) 70%), linear-gradient(155deg,#123a24,#1e7048)',
+  'radial-gradient(46% 50% at 14% 22%, rgba(30,161,90,0.85) 0%, rgba(30,161,90,0) 70%), radial-gradient(40% 46% at 88% 18%, rgba(80,180,120,0.65) 0%, rgba(80,180,120,0) 70%), radial-gradient(55% 60% at 25% 85%, rgba(15,90,70,0.75) 0%, rgba(15,90,70,0) 70%), radial-gradient(50% 55% at 85% 82%, rgba(11,90,110,0.55) 0%, rgba(11,90,110,0) 70%), linear-gradient(160deg,#0a2f22,#186b46)',
+  'radial-gradient(45% 50% at 20% 15%, rgba(20,120,90,0.85) 0%, rgba(20,120,90,0) 70%), radial-gradient(42% 48% at 85% 20%, rgba(185,130,15,0.4) 0%, rgba(185,130,15,0) 70%), radial-gradient(55% 60% at 18% 85%, rgba(46,166,98,0.8) 0%, rgba(46,166,98,0) 70%), radial-gradient(50% 55% at 88% 85%, rgba(15,143,134,0.65) 0%, rgba(15,143,134,0) 70%), linear-gradient(150deg,#0d3324,#155c3f)',
+  'radial-gradient(42% 48% at 15% 20%, rgba(15,143,134,0.8) 0%, rgba(15,143,134,0) 70%), radial-gradient(45% 50% at 85% 15%, rgba(30,161,90,0.8) 0%, rgba(30,161,90,0) 70%), radial-gradient(52% 58% at 25% 88%, rgba(80,180,120,0.55) 0%, rgba(80,180,120,0) 70%), radial-gradient(48% 52% at 90% 85%, rgba(185,130,15,0.35) 0%, rgba(185,130,15,0) 70%), linear-gradient(160deg,#0b3a2c,#1a6e4c)'
+];
+let lastEcoBgIndex = -1;
+function pickEcoBackground(){
+  let idx = Math.floor(Math.random()*ECO_BACKDROPS.length);
+  if(ECO_BACKDROPS.length>1 && idx===lastEcoBgIndex) idx = (idx+1)%ECO_BACKDROPS.length;
+  lastEcoBgIndex = idx;
+  const layer = document.getElementById('ecoBgLayer');
+  if(layer) layer.style.backgroundImage = ECO_BACKDROPS[idx];
+}
+function schoolPath(key){ return 'schools/'+currentSchoolMobile+'/'+key; }
+
+/* ============ EMAILJS (vendor order notifications) ============
+   Sends the order email straight from the browser — no backend, no Firebase
+   Cloud Function, no billing plan needed. To turn this on:
+     1. Sign up free at https://www.emailjs.com (free tier: 200 emails/month)
+     2. Add an Email Service (e.g. connect your Gmail) — gives you a
+        SERVICE_ID like 'service_abc1234'
+     3. Create an Email Template with these variables in it: {{to_email}},
+        {{vendor_name}}, {{order_message}}, {{order_id}} — gives you a
+        TEMPLATE_ID like 'template_xyz789'
+     4. Go to Account > General to get your PUBLIC_KEY
+     5. Paste all three below. Leave blank to keep order-placement disabled
+        (it will show a clear "not configured" message instead of pretending
+        to send). */
+const EMAILJS_PUBLIC_KEY = '-Wjm6JuZfHymVXjFy';
+const EMAILJS_SERVICE_ID = 'service_6jsja0t';
+const EMAILJS_TEMPLATE_ID = 'template_znef1go';
+if (typeof emailjs !== 'undefined' && EMAILJS_PUBLIC_KEY) {
+  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+}
+
+/* ============ SCHOOL ACCOUNT (SIGN UP / LOG IN) ============ */
+let schoolAccount = null;   // {schoolName, principalName, address, mobile, password}
+let schoolLoggedIn = false;
+let pendingVendorEdit = null; // vendor being edited, awaiting phone confirmation
+let pendingOrder = null;
+function isEditor(){ return appMode==='editor'; }
+function requireEditor(actionLabel){
+  if(isEditor()) return true;
+  showToast(`🔒 Editor access required to ${actionLabel||'do this'}.`);
+  openEditorSwitchModal();
+  return false;
+}
+function editorDisabled(){ return isEditor() ? '' : 'disabled'; }
+
+function classMult(cls){ return (CLASSES.find(c=>c.name===cls)||{mult:1}).mult; }
+function co2FromPlasticKg(kg){
+  const bottles = (kg*1000) / Math.max(1, impactSettings.bottleWeightG);
+  return (bottles * impactSettings.co2PerBottleG) / 1000; // kg CO2e
+}
+function waterSavedFromPlasticKg(kg){ return kg * impactSettings.waterPerKgL; } // liters
+function treesEquivalent(co2kg){ return Math.round(co2kg / Math.max(1, impactSettings.co2PerTreeKg)); }
+function getClassBadges(stats){ return BADGES.filter(b=>b.test(stats)); }
+function availableFromEarnedIds(earnedIds, cls, sec){
+  const used = (state.badgeRedemptions||[]).filter(r=>r.cls===cls && r.sec===sec).map(r=>r.badgeId);
+  return BADGES.filter(b=>earnedIds.includes(b.id) && !used.includes(b.id));
+}
+function getAvailableBadges(stats, cls, sec){
+  return availableFromEarnedIds(getClassBadges(stats).map(b=>b.id), cls, sec);
+}
+function totalMultiplierFor(cls, sec){
+  const base = classMult(cls);
+  const map = computeAllStats();
+  const k = classKey(cls, sec);
+  const badgeCount = map[k] ? getClassBadges(map[k]).length : 0;
+  return { mult: base + badgeCount*BADGE_MULTIPLIER_STEP, base, badgeCount };
+}
+function monthlyStreak(entries){
+  if(!entries || !entries.length) return 0;
+  const months = new Set(entries.map(e=>(e.date||'').slice(0,7)).filter(Boolean));
+  let streak = 0;
+  let cursor = new Date();
+  while(true){
+    const key = cursor.getFullYear()+'-'+String(cursor.getMonth()+1).padStart(2,'0');
+    if(months.has(key)){ streak++; cursor.setMonth(cursor.getMonth()-1); } else break;
+  }
+  return streak;
+}
+function suggestionFor(stats){
+  if(stats.entryCount===0) return '🚀 Start logging activities to appear on the leaderboard.';
+  if(stats.recycleCount===0) return '🔄 Try converting collected plastic into eco-bricks.';
+  if(stats.organic < stats.plastic*0.3) return '🌱 Focus more on organic composting this month.';
+  if(stats.plastic < stats.organic*0.3) return '♻ Collect more plastic for recycling this month.';
+  if(getClassBadges(stats).length===0) return '🏅 Keep going — your first badge is within reach.';
+  return '✅ Great balance — keep up consistent logging!';
+}
+function currentMonthKey(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+function prevMonthKey(){ const d=new Date(); d.setMonth(d.getMonth()-1); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+async function ensureRankSnapshot(){
+  const mk = currentMonthKey();
+  if(!state.rankSnapshots) state.rankSnapshots = {};
+  if(!state.rankSnapshots[mk]){
+    const map = computeAllStats();
+    const ranked = Object.values(map).filter(m=>m.entryCount>0).sort((a,b)=>b.points-a.points);
+    const snap = {};
+    ranked.forEach((r,i)=>{ snap[classKey(r.cls,r.sec)] = i+1; });
+    state.rankSnapshots[mk] = snap;
+    await saveState();
+  }
+}
+function rankMovement(cls,sec,currentRank){
+  const snap = state.rankSnapshots && state.rankSnapshots[prevMonthKey()];
+  if(!snap) return null;
+  const prevRank = snap[classKey(cls,sec)];
+  if(!prevRank) return null;
+  return prevRank - currentRank;
+}
+
+/* ============ STORAGE ============ */
+async function loadState(){
+  try{
+    const p = await window.storage.get('current-school-mobile', false); // device-local pointer to which school this device is bound to
+    currentSchoolMobile = (p && p.value) ? p.value : null;
+  }catch(e){ currentSchoolMobile = null; }
+  schoolAccount = null;
+  if(currentSchoolMobile){
+    try{
+      const acc = await window.storage.get(schoolPath('school-account'), true);
+      if(acc && acc.value) schoolAccount = JSON.parse(acc.value);
+      else currentSchoolMobile = null; // account no longer exists in the cloud — treat this device as unregistered
+    }catch(e){ schoolAccount = null; }
+  }
+  if(schoolAccount){ await loadSchoolData(); }
+  else { state = { entries: [], redemptions: [], badgeRedemptions: [], rankSnapshots: {}, deliveries: [], vendors: [], orders: [], canteenLogs: [] }; }
+  applySchoolNameToUI();
+  try{
+    const t = await window.storage.get('teacher-name', false);
+    if(t && t.value) teacherName = t.value;
+  }catch(e){}
+  document.getElementById('tbTeacher').textContent = teacherName;
+}
+async function loadSchoolData(){
+  // Loads everything scoped to currentSchoolMobile — called at boot (once schoolAccount
+  // is confirmed to exist) and again right after a fresh sign-up or a log-in, so a device
+  // never keeps another school's data sitting in memory.
+  try{
+    const r = await window.storage.get(schoolPath('school-data'), true);
+    state = (r && r.value) ? JSON.parse(r.value) : { entries: [], redemptions: [], badgeRedemptions: [], rankSnapshots: {}, deliveries: [], vendors: [], orders: [], canteenLogs: [] };
+  }catch(e){ state = { entries: [], redemptions: [], badgeRedemptions: [], rankSnapshots: {}, deliveries: [], vendors: [], orders: [], canteenLogs: [] }; }
+  if(!state.entries) state.entries = [];
+  if(!state.redemptions) state.redemptions = [];
+  if(!state.badgeRedemptions) state.badgeRedemptions = [];
+  if(!state.rankSnapshots) state.rankSnapshots = {};
+  if(!state.deliveries) state.deliveries = [];
+  if(!state.vendors) state.vendors = [];
+  if(!state.orders) state.orders = [];
+  if(!state.canteenLogs) state.canteenLogs = [];
+  currentLogoDataUrl = null;
+  applyLogo(null);
+  try{
+    const l = await window.storage.get(schoolPath('school-logo'), true);
+    if(l && l.value){ currentLogoDataUrl = l.value; applyLogo(currentLogoDataUrl); }
+  }catch(e){}
+  impactSettings = { bottleWeightG: 25, co2PerBottleG: 82, waterPerKgL: 20, co2PerTreeKg: 21, manurePricePerKgINR: 8, wrapperWeightG: 8, tetraPackWeightG: 20, cupWeightG: 12 };
+  try{
+    const im = await window.storage.get(schoolPath('impact-settings'), true);
+    if(im && im.value) impactSettings = Object.assign(impactSettings, JSON.parse(im.value));
+  }catch(e){}
+}
+async function saveState(){
+  try{ await window.storage.set(schoolPath('school-data'), JSON.stringify(state), true); }
+  catch(e){ console.error('save failed', e); }
+}
+async function saveTeacherName(name){
+  if(!requireEditor('change the teacher name')) return;
+  teacherName = name;
+  document.getElementById('tbTeacher').textContent = name;
+  try{ await window.storage.set('teacher-name', name, false); }catch(e){}
+  if(presenceInterval) heartbeat();
+}
+
+/* ============ SCHOOL ACCOUNT: SIGN UP / LOG IN ============ */
+function applySchoolNameToUI(){
+  const name = (schoolAccount && schoolAccount.schoolName) ? schoolAccount.schoolName : 'Zero Waste Initiative';
+  ['splashSchoolName','tbSchoolName','accessGateSchoolName'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.textContent = name;
+  });
+  document.title = schoolAccount ? `Zero Waste Initiative — ${name}` : 'Zero Waste Initiative';
+}
+function digitsOnly(v){ return (v||'').replace(/\D/g,''); }
+function authError(msg){
+  const el = document.getElementById('authErr');
+  if(!el) return;
+  if(!msg){ el.classList.remove('show'); el.textContent=''; return; }
+  el.textContent = msg; el.classList.add('show');
+}
+function renderAuthGate(){
+  document.getElementById('authGate').classList.add('show');
+  document.getElementById('accessGate').classList.remove('show');
+  if(!schoolAccount) showAuthEntry();
+  else showAuthChoice();
+}
+function showAuthEntry(){
+  document.getElementById('authGateBody').innerHTML = `
+    <div class="auth-title">Welcome</div>
+    <div class="auth-sub">Set up this device for your school.</div>
+    <div class="auth-error" id="authErr"></div>
+    <div class="gate-options">
+      <div class="gate-btn" onclick="showSignupForm()">
+        <div class="gt-title">🏫 Register a New School</div>
+        <div class="gt-desc">First time here? Create your school's account.</div>
+      </div>
+      <div class="gate-btn" onclick="showLoginForm()">
+        <div class="gt-title">🔑 Log In to an Existing School</div>
+        <div class="gt-desc">Already registered on another device? Sign in with your school's mobile number and password.</div>
+      </div>
+    </div>`;
+  paintEcoFact('authEcoFact');
+}
+function backToAuthChoice(){ if(schoolAccount) showAuthChoice(); else showAuthEntry(); }
+function showAuthChoice(){
+  document.getElementById('authGateBody').innerHTML = `
+    <div class="auth-title">Welcome Back</div>
+    <div class="auth-sub">${schoolAccount.schoolName} is registered on this device.</div>
+    <div class="gate-options">
+      <div class="gate-btn" onclick="showLoginForm()">
+        <div class="gt-title">🔑 Log In</div>
+        <div class="gt-desc">Enter the school's registered mobile number and password.</div>
+      </div>
+      <div class="gate-btn" onclick="showSignupForm()">
+        <div class="gt-title">🏫 Register a New School</div>
+        <div class="gt-desc">Set this device up for a different school — its data stays completely separate.</div>
+      </div>
+    </div>`;
+  paintEcoFact('authEcoFact');
+}
+function showLoginForm(){
+  document.getElementById('authGateBody').innerHTML = `
+    <div class="auth-title">Log In</div>
+    <div class="auth-sub">Enter your school's registered mobile number and password.</div>
+    <div class="auth-error" id="authErr"></div>
+    <label>Registered Mobile Number</label>
+    <input id="li_mobile" placeholder="10-digit mobile number" maxlength="10">
+    <label>Password</label>
+    <input id="li_password" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')submitLogin()">
+    <button class="btn" style="width:100%;" onclick="submitLogin()">Log In</button>
+    <div class="auth-switch">Not registered yet? <a onclick="showSignupForm()">Sign up instead</a></div>
+    <div class="auth-switch"><a onclick="backToAuthChoice()">◀ Go back</a></div>`;
+  paintEcoFact('authEcoFact');
+}
+function showSignupForm(){
+  document.getElementById('authGateBody').innerHTML = `
+    <div class="auth-title">Register Your School</div>
+    <div class="auth-sub">Set up this Zero Waste Initiative dashboard for your school.</div>
+    <div class="auth-error" id="authErr"></div>
+    <label>School Name</label>
+    <input id="su_school" placeholder="e.g. PM SHRI KVBSF Camp Chhawla">
+    <label>Principal's Name</label>
+    <input id="su_principal" placeholder="Full name">
+    <label>School Address</label>
+    <textarea id="su_address" rows="2" placeholder="Full address"></textarea>
+    <label>Mobile Number</label>
+    <input id="su_mobile" placeholder="10-digit mobile number" maxlength="10">
+    <label>Password</label>
+    <input id="su_password" type="password" placeholder="Create a password">
+    <label>Confirm Password</label>
+    <input id="su_password2" type="password" placeholder="Re-enter password">
+    <div class="auth-sub" style="margin-top:14px;">Now create the Editor password. Anyone entering this on the "Continue as Editor" screen gets full access; share it only with staff who should log activities and change settings.</div>
+    <label>Editor Password</label>
+    <input id="su_editor_password" type="password" placeholder="Create an editor password">
+    <label>Confirm Editor Password</label>
+    <input id="su_editor_password2" type="password" placeholder="Re-enter editor password" onkeydown="if(event.key==='Enter')submitSignup()">
+    <button class="btn" style="width:100%;" onclick="submitSignup()">Create School Account</button>
+    <div class="auth-switch">Already registered? <a onclick="showLoginForm()">Log in instead</a></div>
+    <div class="auth-switch"><a onclick="backToAuthChoice()">◀ Go back</a></div>`;
+  paintEcoFact('authEcoFact');
+}
+async function submitSignup(){
+  authError('');
+  const schoolName = document.getElementById('su_school').value.trim();
+  const principalName = document.getElementById('su_principal').value.trim();
+  const address = document.getElementById('su_address').value.trim();
+  const mobile = digitsOnly(document.getElementById('su_mobile').value);
+  const password = document.getElementById('su_password').value;
+  const password2 = document.getElementById('su_password2').value;
+  const editorPassword = document.getElementById('su_editor_password').value;
+  const editorPassword2 = document.getElementById('su_editor_password2').value;
+  if(!schoolName || !principalName || !address){ authError('⚠ Please fill in school name, principal name, and address.'); return; }
+  if(mobile.length!==10){ authError('⚠ Enter a valid 10-digit mobile number.'); return; }
+  if(!password || password.length<4){ authError('⚠ Password must be at least 4 characters.'); return; }
+  if(password!==password2){ authError('⚠ Passwords do not match.'); return; }
+  if(!editorPassword || editorPassword.length<4){ authError('⚠ Editor password must be at least 4 characters.'); return; }
+  if(editorPassword!==editorPassword2){ authError('⚠ Editor passwords do not match.'); return; }
+  try{
+    const existing = await window.storage.get('schools/'+mobile+'/school-account', true);
+    if(existing && existing.value){ authError('⚠ This mobile number is already registered. Please log in instead.'); return; }
+  }catch(e){}
+  currentSchoolMobile = mobile;
+  schoolAccount = { schoolName, principalName, address, mobile, password, editorPassword };
+  // Fresh school — make sure no other school's data is left over in memory on this device.
+  state = { entries: [], redemptions: [], badgeRedemptions: [], rankSnapshots: {}, deliveries: [], vendors: [], orders: [], canteenLogs: [] };
+  currentLogoDataUrl = null; applyLogo(null);
+  impactSettings = { bottleWeightG: 25, co2PerBottleG: 82, waterPerKgL: 20, co2PerTreeKg: 21, manurePricePerKgINR: 8, wrapperWeightG: 8, tetraPackWeightG: 20, cupWeightG: 12 };
+  try{
+    await window.storage.set(schoolPath('school-account'), JSON.stringify(schoolAccount), true);
+    await window.storage.set('current-school-mobile', mobile, false);
+  }
+  catch(e){ authError('⚠ Could not save account. Please try again.'); return; }
+  applySchoolNameToUI();
+  schoolLoggedIn = true;
+  document.getElementById('authGate').classList.remove('show');
+  document.getElementById('accessGate').classList.add('show');
+  paintEcoFact('gateEcoFact');
+  showToast(`✅ ${schoolName} registered successfully.`);
+}
+async function submitLogin(){
+  authError('');
+  const mobile = digitsOnly(document.getElementById('li_mobile').value);
+  const password = document.getElementById('li_password').value;
+  if(mobile.length!==10 || !password){ authError('⚠ Enter your registered mobile number and password.'); return; }
+  let fetched = null;
+  try{
+    const r = await window.storage.get('schools/'+mobile+'/school-account', true);
+    if(r && r.value) fetched = JSON.parse(r.value);
+  }catch(e){}
+  if(!fetched || password!==fetched.password){
+    authError('⚠ Incorrect mobile number or password.');
+    return;
+  }
+  currentSchoolMobile = mobile;
+  schoolAccount = fetched;
+  try{ await window.storage.set('current-school-mobile', mobile, false); }catch(e){}
+  applySchoolNameToUI();
+  await loadSchoolData();
+  schoolLoggedIn = true;
+  document.getElementById('authGate').classList.remove('show');
+  document.getElementById('accessGate').classList.add('show');
+  paintEcoFact('gateEcoFact');
+  showToast(`✅ Welcome back, ${schoolAccount.principalName}.`);
+}
+
+/* ============ AGGREGATION ============ */
+function classKey(cls,sec){ return cls+'-'+sec; }
+function computeAllStats(){
+  const map = {};
+  CLASSES.forEach(c=>SECTIONS.forEach(s=>{
+    map[classKey(c.name,s)] = {cls:c.name, sec:s, points:0, lifetimePoints:0, plastic:0, organic:0, metal:0, plasticRecycled:0, recycleCount:0, entryCount:0, cementUsed:0, waterUsed:0, students:new Set(), entries:[]};
+  }));
+  state.entries.forEach(e=>{
+    const k = classKey(e.cls, e.sec);
+    if(!map[k]) return;
+    const m = map[k];
+    m.points += e.finalScore;
+    m.lifetimePoints += e.finalScore;
+    m.entryCount += 1;
+    m.entries.push(e);
+    if(e.studentName) m.students.add(e.studentName.toLowerCase());
+    if(e.type==='segregation'){ m.plastic += e.plasticKg||0; m.organic += e.organicKg||0; m.metal += e.metalKg||0; }
+    if(e.type==='organic'){ m.organic += e.kg||0; }
+    if(e.type==='recycling'){ m.plasticRecycled += e.kg||0; m.recycleCount += 1; m.cementUsed += e.cementKg||0; m.waterUsed += e.waterUsedL||0; }
+  });
+  // subtract redeemed points
+  state.redemptions.forEach(r=>{
+    const k = classKey(r.cls, r.sec);
+    if(map[k]) map[k].points -= r.cost;
+  });
+  return map;
+}
+/* ============ WASTE TREND GRACE / PENALTY ============ */
+/* Grace bonus / penalty is calculated in POINTS, using that activity's own
+   original per-kg rate — never as a blanket multiplier over the whole entry,
+   and never against any other activity's rate. Only the kg DIFFERENCE versus
+   the previous entry of the same activity gets the adjusted rate; the rest of
+   the entry is scored normally.
+   e.g. segregation is 50 pts/kg. Class brought 10kg last time, 9kg this time
+   (1kg less): 9kg scored normally (9×50=450) + the 1kg saved earns a grace
+   bonus at 1.5× the rate (1×50×1.5=75) → +75 pts, entry totals 525.
+   If they'd brought 11kg (1kg more): 10kg scored normally (10×50=500) + the
+   1kg over earns only 0.8× the rate for that excess kg (1×50×0.8=40, i.e. a
+   10pt penalty vs scoring it normally) → -10 pts, entry totals 540. */
+const ACTIVITY_RATE_PER_KG = {segregation:50, organic:50, recycling:25};
+function entryKg(e){
+  if(e.type==='segregation') return (e.organicKg||0)+(e.metalKg||0)+(e.plasticKg||0);
+  if(e.type==='organic') return e.kg||0;
+  if(e.type==='recycling') return e.kg||0;
+  return 0;
+}
+function previousEntryKgFor(cls, sec, type){
+  const list = state.entries.filter(e=>e.cls===cls && e.sec===sec && e.type===type);
+  if(!list.length) return null;
+  return entryKg(list[list.length-1]);
+}
+function wasteTrendAdjustment(cls, sec, type, currentKg){
+  const rate = ACTIVITY_RATE_PER_KG[type] || 0;
+  if(!cls || !sec || !type) return {adj:0, label:'No previous entry to compare — no adjustment.'};
+  const prevKg = previousEntryKgFor(cls, sec, type);
+  if(prevKg===null) return {adj:0, label:'First entry of this type for this class — no adjustment.'};
+  const diff = prevKg - currentKg; // positive = less waste than last time
+  if(diff >= 1){
+    const graceKg = diff;
+    const adj = Math.round(rate * graceKg * 1.5);
+    return {adj, label:`↓ ${diff.toFixed(1)} kg less than the previous entry — the ${graceKg.toFixed(1)} kg saved earns a grace bonus at ×1.5 the ${rate} pts/kg rate for this activity: +${adj} pts.`, diff};
+  }
+  if(currentKg > prevKg){
+    const excessKg = Math.floor(currentKg - prevKg);
+    if(excessKg >= 1){
+      const mult = +Math.pow(0.8, excessKg).toFixed(4);
+      const fullExcessValue = rate * excessKg;
+      const adj = -Math.round(fullExcessValue * (1 - mult));
+      return {adj, label:`↑ ${(currentKg-prevKg).toFixed(1)} kg more than the previous entry — the extra ${excessKg} kg scores at only ×${mult.toFixed(2)} the ${rate} pts/kg rate for this activity: ${adj} pts.`, diff};
+    }
+  }
+  return {adj:0, label:'No significant change vs the previous entry — no adjustment.', diff};
+}
+function schoolTotals(){
+  const map = computeAllStats();
+  let t = {plastic:0, organic:0, metal:0, plasticRecycled:0, recycleCount:0, points:0, cementUsed:0, waterUsed:0, students:new Set(), entryCount:0};
+  Object.values(map).forEach(m=>{
+    t.plastic+=m.plastic; t.organic+=m.organic; t.metal+=m.metal; t.plasticRecycled+=m.plasticRecycled;
+    t.recycleCount+=m.recycleCount; t.points+=m.points; t.entryCount+=m.entryCount;
+    t.cementUsed+=m.cementUsed; t.waterUsed+=m.waterUsed;
+    m.students.forEach(s=>t.students.add(s));
+  });
+  const dTotals = deliveryTotals();
+  t.plasticDelivered = dTotals.kg;
+  t.deliveryRevenue = dTotals.revenue;
+  t.manureCostSaved = t.organic * (impactSettings.manurePricePerKgINR||0);
+  return t;
+}
+function deliveryTotals(){
+  let kg=0, revenue=0;
+  (state.deliveries||[]).forEach(d=>{ kg += d.kg||0; revenue += d.amount||0; });
+  return {kg, revenue};
+}
+function canteenEntryPlasticKg(c){
+  return (((c.bottles||0)*impactSettings.bottleWeightG + (c.wrappers||0)*impactSettings.wrapperWeightG + (c.tetra||0)*impactSettings.tetraPackWeightG + (c.cups||0)*impactSettings.cupWeightG)/1000) + (c.otherKg||0);
+}
+function canteenTotals(){
+  let bottles=0, wrappers=0, tetra=0, cups=0, otherCount=0, foodKg=0, plasticKg=0;
+  (state.canteenLogs||[]).forEach(c=>{
+    bottles+=c.bottles||0; wrappers+=c.wrappers||0; tetra+=c.tetra||0; cups+=c.cups||0;
+    otherCount+=c.otherCount||0; foodKg+=c.foodKg||0;
+    plasticKg+=canteenEntryPlasticKg(c);
+  });
+  return {bottles, wrappers, tetra, cups, otherCount, foodKg, plasticKg, days:(state.canteenLogs||[]).length};
+}
+
+/* ============ ROUTING / RENDER ============ */
+function navigate(view){
+  currentView = view;
+  entryStep = 1; entryStudent = {}; entryActivity = null;
+  document.getElementById('calc-panel').style.display = 'none';
+  renderSidebar();
+  renderMain();
+  updateModeChip();
+  window.scrollTo(0,0);
+}
+function renderSidebar(){
+  const el = document.getElementById('sidebar');
+  el.innerHTML = NAV.map(n=>`
+    <div class="nav-item ${currentView===n.id?'active':''}" onclick="navigate('${n.id}')">
+      <span class="nav-icon">${n.icon}</span><span>${n.label}</span>
+    </div>`).join('');
+}
+const GATED_VIEWS = ['entry','segregation','organic','recycling','delivery','canteen','settings'];
+function viewEditorGate(label, icon, desc){
+  return `
+  <h1 class="page-title">${icon} ${label}</h1>
+  <p class="page-sub">${desc||'This section requires editor access.'}</p>
+  <div class="card" style="max-width:420px;">
+    <p style="font-size:13px;color:var(--text-dim);">You're browsing in <strong>Viewer Mode</strong>, which is read-only. Switch to Editor mode to add or change data here.</p>
+    <button class="btn" onclick="openEditorSwitchModal()">🔑 Switch to Editor Mode</button>
+  </div>
+  <div class="eco-fact-strip" style="max-width:420px;">🌍 ${nextEcoFact()}</div>`;
+}
+function renderMain(){
+  const el = document.getElementById('main');
+  if(currentView==='dashboard') el.innerHTML = viewDashboard();
+  else if(currentView==='entry') el.innerHTML = isEditor() ? viewEntry() : viewEditorGate('New Activity Entry','📝','Log a student waste-management activity.');
+  else if(currentView==='segregation'){ if(!isEditor()){ el.innerHTML = viewEditorGate('Waste Segregation','♻','Log organic, metal, and plastic waste segregated by students.'); } else { if(!entryActivity) entryActivity='segregation'; el.innerHTML = viewEntry(); } }
+  else if(currentView==='organic'){ if(!isEditor()){ el.innerHTML = viewEditorGate('Organic Waste Management','🌱','Log organic waste converted to compost.'); } else { if(!entryActivity) entryActivity='organic'; el.innerHTML = viewEntry(); } }
+  else if(currentView==='recycling'){ if(!isEditor()){ el.innerHTML = viewEditorGate('Plastic Recycling','🔄','Log how collected plastic was recycled or reused.'); } else { if(!entryActivity) entryActivity='recycling'; el.innerHTML = viewEntry(); } }
+  else if(currentView==='delivery'){ el.innerHTML = isEditor() ? viewDelivery() : viewEditorGate('Plastic Delivery','🚚','Log plastic handed over to a recycling company.'); }
+  else if(currentView==='canteen'){ el.innerHTML = isEditor() ? viewCanteen() : viewEditorGate('Canteen Waste Log','🍽','Log plastic bottles, wrappers, and other waste generated at the canteen each day.'); }
+  else if(currentView==='leaderboard') el.innerHTML = viewLeaderboard();
+  else if(currentView==='rewards') el.innerHTML = viewRewards();
+  else if(currentView==='reports') el.innerHTML = viewReports();
+  else if(currentView==='settings') el.innerHTML = isEditor() ? viewSettings() : viewEditorGate('Settings','⚙','Personalize the app and adjust conversion settings.');
+  else if(currentView==='about') el.innerHTML = viewAbout();
+  if(!isEditor() && !GATED_VIEWS.includes(currentView) && currentView!=='about'){
+    el.innerHTML = `<div class="viewer-banner">👁 <strong>Viewer Mode</strong> — you can browse everything, but nothing can be saved or changed. <button class="btn secondary" style="padding:5px 12px;font-size:11.5px;margin-left:8px;" onclick="openEditorSwitchModal()">🔑 Switch to Editor</button></div>` + el.innerHTML;
+  }
+  afterRender();
+}
+function afterRender(){
+  if(['entry','segregation','organic','recycling'].includes(currentView) && entryStep>=2){
+    document.getElementById('calc-panel').style.display='block';
+    updateLiveCalc();
+  } else {
+    document.getElementById('calc-panel').style.display='none';
+  }
+  if(currentView==='reports') renderReportCharts();
+}
+function toggleCalc(){
+  calcCollapsed = !calcCollapsed;
+  document.getElementById('calc-panel').classList.toggle('collapsed', calcCollapsed);
+  document.getElementById('calcToggleIcon').textContent = calcCollapsed ? '▸' : '▾';
+}
+function showToast(msg){
+  const id = 't'+Date.now();
+  document.getElementById('toastRoot').innerHTML += `<div class="toast" id="${id}">${msg}</div>`;
+  setTimeout(()=>{ const t=document.getElementById(id); if(t) t.remove(); }, 3200);
+}
+
+/* ============ DASHBOARD ============ */
+function viewDashboard(){
+  const t = schoolTotals();
+  const map = computeAllStats();
+  const ranked = Object.values(map).sort((a,b)=>b.points-a.points).slice(0,5);
+  const avgClass = ranked.length ? Math.round(t.points / Math.max(1,Object.values(map).filter(m=>m.entryCount>0).length)) : 0;
+  const ecoCredits = Math.round(co2FromPlasticKg(t.plastic));
+  const waterSaved = Math.max(0, Math.round(waterSavedFromPlasticKg(t.plastic) - t.waterUsed));
+  const recent = state.entries.slice(-6).reverse();
+  const ct = canteenTotals();
+
+  const cards = [
+    ['♻','Total Plastic Collected', t.plastic.toFixed(1)+' kg', null],
+    ['🌱','Organic Waste Composted', t.organic.toFixed(1)+' kg', 'organic'],
+    ['🔩','Metal Waste Segregated', t.metal.toFixed(1)+' kg', null],
+    ['🚚','Plastic Delivered', t.plasticDelivered.toFixed(1)+' kg', 'delivery'],
+    ['🍽','Canteen Plastic Waste', ct.plasticKg.toFixed(1)+' kg', 'canteenPlastic'],
+    ['🏆','Total School Points', t.points.toLocaleString(), null],
+    ['📈','Average Class Score', avgClass.toLocaleString(), null],
+    ['🏦','School Carbon Credit Bank', ecoCredits.toLocaleString()+' credits', 'carbon'],
+    ['💧','Water Footprint Saved (net)', waterSaved.toLocaleString()+' L', 'water'],
+    ['🌾','Manure Cost Saved', '₹'+Math.round(t.manureCostSaved).toLocaleString(), 'manure'],
+    ['👨‍🎓','Total Student Participation', t.students.size, null],
+  ];
+
+  return `
+  <h1 class="page-title">Dashboard</h1>
+  <p class="page-sub">Command centre for the school's Zero-Waste journey.</p>
+  <div class="eco-fact-strip">🌍 ${nextEcoFact()}</div>
+  <div class="grid-8">
+    ${cards.map(c=>`<div class="stat-card"><div class="stat-icon">${c[0]}</div><div class="stat-val">${c[2]}</div><div class="stat-label">${c[3] ? `<span class="info-label" onclick="openInfoModal('${c[3]}')">${c[1]} ℹ</span>` : c[1]}</div></div>`).join('')}
+  </div>
+  <div class="section-row">
+    <div class="card">
+      <h3>🏆 Top Five Performing Classes</h3>
+      ${ranked.length ? `<table><thead><tr><th>Rank</th><th>Class</th><th>Points</th><th>Plastic</th><th>Organic</th></tr></thead><tbody>
+        ${ranked.map((r,i)=>`<tr><td class="rank-badge">${medal(i)}</td><td>${r.cls}-${r.sec}</td><td>${r.points.toLocaleString()}</td><td>${r.plastic.toFixed(1)} kg</td><td>${r.organic.toFixed(1)} kg</td></tr>`).join('')}
+      </tbody></table>` : `<div class="empty-state">No activity recorded yet. Add the first entry to populate the leaderboard.</div>`}
+    </div>
+    <div class="card">
+      <h3>🕓 Recent Activity</h3>
+      ${recent.length ? recent.map(e=>`
+        <div class="activity-item">
+          <span>${e.studentName||'Student'} · ${e.cls}-${e.sec}</span>
+          <span class="pill ${e.type==='segregation'?'green':e.type==='organic'?'teal':'gold'}">+${e.finalScore} pts</span>
+        </div>`).join('') : `<div class="empty-state">Nothing logged today yet.</div>`}
+    </div>
+  </div>`;
+}
+function medal(i){
+  return i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1);
+}
+
+/* ============ ACCESS MODE (VIEWER / EDITOR) ============ */
+function updateModeChip(){
+  const el = document.getElementById('tbModeChip');
+  if(!el) return;
+  if(isEditor()){
+    el.textContent = '🔑 Editor';
+    el.className = 'mode-chip editor';
+  } else {
+    el.textContent = '👁 Viewer';
+    el.className = 'mode-chip viewer';
+  }
+}
+function enterAsViewer(){
+  appMode = 'viewer';
+  document.getElementById('accessGate').classList.remove('show');
+  document.getElementById('app').classList.add('show');
+  updateModeChip();
+  navigate('dashboard');
+  startPresence();
+}
+function showGatePassword(){
+  document.getElementById('gatePwWrap').classList.add('show');
+  document.getElementById('gate_pw_input').focus();
+}
+function enterAsEditor(inputId){
+  const el = document.getElementById(inputId);
+  const val = el ? el.value : '';
+  const correctPassword = (schoolAccount && schoolAccount.editorPassword) ? schoolAccount.editorPassword : EDITOR_PASSWORD;
+  if(val === correctPassword){
+    appMode = 'editor';
+    document.getElementById('accessGate').classList.remove('show');
+    document.getElementById('app').classList.add('show');
+    closeModal();
+    updateModeChip();
+    navigate(inputId==='gate_pw_input' ? 'dashboard' : currentView);
+    if(inputId==='gate_pw_input') startPresence();
+    showToast('🔑 Editor access granted.');
+  } else {
+    showToast('⚠ Incorrect password.');
+    if(el){ el.value=''; el.focus(); }
+  }
+}
+function openEditorSwitchModal(){
+  if(isEditor()){
+    openModal(`
+      <span class="modal-close-x" onclick="closeModal()">✕</span>
+      <h3>🔑 Editor Mode Active</h3>
+      <p style="color:var(--text-dim);font-size:13px;">You currently have full editor access.</p>
+      <button class="btn secondary" style="width:100%;" onclick="switchToViewer()">👁 Switch to Viewer Mode</button>
+    `);
+    return;
+  }
+  openModal(`
+    <span class="modal-close-x" onclick="closeModal()">✕</span>
+    <h3>🔑 Switch to Editor Mode</h3>
+    <p style="color:var(--text-dim);font-size:13px;">Enter the editor password to add or change data.</p>
+    <label>Editor Password</label>
+    <input type="password" id="modal_pw_input" placeholder="Enter password" onkeydown="if(event.key==='Enter')enterAsEditor('modal_pw_input')">
+    <button class="btn" style="width:100%;" onclick="enterAsEditor('modal_pw_input')">Unlock Editor Access</button>
+  `);
+}
+function switchToViewer(){
+  appMode = 'viewer';
+  updateModeChip();
+  closeModal();
+  showToast('👁 Switched to Viewer Mode.');
+  navigate(currentView);
+}
+
+
+/* ============ ENTRY FLOW ============ */
+function viewEntry(){
+  if(entryStep===1) return stepStudentInfo();
+  if(entryStep===2) return stepActivitySelect();
+  if(entryStep===3) return stepActivityForm();
+  return '';
+}
+function stepStudentInfo(){
+  return `
+  <h1 class="page-title">New Activity Entry</h1>
+  <p class="page-sub">Step 1 of 3 — Student Information</p>
+  <div class="card" style="max-width:640px;">
+    <div class="form-grid">
+      <div><label>Student Name</label><input id="f_name" placeholder="e.g. Ananya Sharma"></div>
+      <div><label>Admission Number <span style="color:var(--text-faint);font-weight:400;">(optional)</span></label><input id="f_adm" placeholder="e.g. 2026045"></div>
+      <div><label>Class</label><select id="f_class" onchange="onClassChange()">
+        <option value="">Select class</option>
+        ${CLASSES.map(c=>`<option value="${c.name}">Class ${c.name}</option>`).join('')}
+      </select></div>
+      <div><label>Section</label><select id="f_sec"><option value="">Select section</option>${SECTIONS.map(s=>`<option value="${s}">${s}</option>`).join('')}</select></div>
+      <div><label>House <span style="color:var(--text-faint);font-weight:400;">(optional)</span></label><input id="f_house" placeholder="e.g. Falcon"></div>
+      <div><label>Teacher Name</label><input id="f_teacher" value="${teacherName}"></div>
+      <div><label>Date</label><input id="f_date" type="date" value="${todayISO()}"></div>
+      <div><label>Time</label><input id="f_time" type="time" value="${nowHM()}"></div>
+    </div>
+    <div id="multBadge"></div>
+    <button class="btn" onclick="submitStudentInfo()">Continue →</button>
+  </div>`;
+}
+function onClassChange(){
+  const cls = document.getElementById('f_class').value;
+  const el = document.getElementById('multBadge');
+  if(cls){
+    const m = classMult(cls);
+    const bonus = Math.round((m-1)*100);
+    el.innerHTML = `<div class="multiplier-badge">⭐ Selected Class: ${cls} &nbsp;·&nbsp; Multiplier: ×${m.toFixed(2)} &nbsp;·&nbsp; Expected Bonus: ${bonus>=0?'+':''}${bonus}%</div>`;
+  } else { el.innerHTML=''; }
+}
+function submitStudentInfo(){
+  const name = document.getElementById('f_name').value.trim();
+  const cls = document.getElementById('f_class').value;
+  const sec = document.getElementById('f_sec').value;
+  if(!name || !cls || !sec){ showToast('⚠ Please fill student name, class and section.'); return; }
+  entryStudent = {
+    studentName:name,
+    admissionNo: document.getElementById('f_adm').value.trim(),
+    cls, sec,
+    house: document.getElementById('f_house').value.trim(),
+    teacher: document.getElementById('f_teacher').value.trim() || teacherName,
+    date: document.getElementById('f_date').value,
+    time: document.getElementById('f_time').value,
+  };
+  entryStep = entryActivity ? 3 : 2;
+  renderMain();
+}
+function stepActivitySelect(){
+  return `
+  <h1 class="page-title">New Activity Entry</h1>
+  <p class="page-sub">Step 2 of 3 — Choose the Activity Performed</p>
+  <div class="act-cards">
+    <div class="act-card" onclick="pickActivity('segregation')"><div class="ic">♻</div><h4>Waste Segregation</h4><p>Separate recyclable and biodegradable waste into their correct categories.</p></div>
+    <div class="act-card" onclick="pickActivity('organic')"><div class="ic">🌱</div><h4>Organic Waste Management</h4><p>Convert biodegradable waste into compost through eco-friendly decomposition.</p></div>
+    <div class="act-card" onclick="pickActivity('recycling')"><div class="ic">🔄</div><h4>Plastic Recycling</h4><p>Record how collected plastic has been utilized, recycled, or stored.</p></div>
+  </div>
+  <button class="btn secondary" onclick="entryStep=1;renderMain();">← Back</button>`;
+}
+function pickActivity(a){ entryActivity = a; entryStep = 3; renderMain(); }
+
+function stepActivityForm(){
+  let body = '';
+  if(entryActivity==='segregation') body = formSegregation();
+  else if(entryActivity==='organic') body = formOrganic();
+  else if(entryActivity==='recycling') body = formRecycling();
+  return `
+  <h1 class="page-title">New Activity Entry</h1>
+  <p class="page-sub">Step 3 of 3 — ${activityLabel(entryActivity)} · ${entryStudent.studentName} (${entryStudent.cls}-${entryStudent.sec})</p>
+  <div class="card" style="max-width:640px;">${body}</div>
+  <div style="margin-top:14px;"><button class="btn secondary" onclick="backToActivitySelect()">← Change Activity</button></div>`;
+}
+function activityLabel(a){ return a==='segregation'?'Waste Segregation':a==='organic'?'Organic Waste Management':'Plastic Recycling'; }
+function backToActivitySelect(){
+  if(['segregation','organic','recycling'].includes(currentView)){ entryStep=1; }
+  else entryStep=2;
+  renderMain();
+}
+
+function formSegregation(){
+  return `
+    <div class="form-grid">
+      <div><label>Organic Waste (kg)</label><input id="s_organic" type="number" min="0" step="0.1" value="0" oninput="updateLiveCalc()"></div>
+      <div><label>Metal Waste (kg)</label><input id="s_metal" type="number" min="0" step="0.1" value="0" oninput="updateLiveCalc()"></div>
+    </div>
+    <label>Plastic Waste Segregated — by Type (kg)</label>
+    <div class="form-grid">
+      ${PLASTIC_TYPES.map(t=>`<div><label style="font-weight:400;color:var(--text-dim);">${t}</label><input class="seg-plastic-input" data-type="${t}" type="number" min="0" step="0.1" value="0" oninput="updateLiveCalc()"></div>`).join('')}
+    </div>
+    <div class="helper" style="margin-top:-8px;">Total Plastic Segregated: <strong id="s_plastic_total">0.0 kg</strong></div>
+    <label>Was Plastic Cleaned?</label>
+    <div class="radio-row">
+      <label><input type="radio" name="s_clean" value="yes" onchange="updateLiveCalc()"> Yes</label>
+      <label><input type="radio" name="s_clean" value="no" checked onchange="updateLiveCalc()"> No</label>
+    </div>
+    <div class="helper">50 pts/kg organic · 50 pts/kg metal · 50 pts/kg plastic (across all types) · +20 pts/kg bonus if plastic is cleaned.</div>
+    <button class="btn" ${editorDisabled()} onclick="submitSegregation()">Submit Entry</button>`;
+}
+function segPlasticTotal(){
+  return Array.from(document.querySelectorAll('.seg-plastic-input')).reduce((s,el)=>s+(parseFloat(el.value)||0),0);
+}
+function formOrganic(){
+  return `
+    <label>Organic Waste Decomposed (kg)</label>
+    <input id="o_kg" type="number" min="0" step="0.1" value="0" oninput="updateLiveCalc()">
+    <label>Method Used</label>
+    <select id="o_method" onchange="updateLiveCalc()">${COMPOST_METHODS.map(m=>`<option>${m}</option>`).join('')}</select>
+    <div class="helper">50 pts/kg processed. Estimated compost output and soil benefit shown after submission.</div>
+    <button class="btn" ${editorDisabled()} onclick="submitOrganic()">Submit Entry</button>`;
+}
+function formRecycling(){
+  return `
+    <label>How was the collected plastic utilized?</label>
+    <select id="r_type" onchange="onRecycleTypeChange()">${RECYCLE_OPTIONS.map(o=>`<option>${o}</option>`).join('')}</select>
+    <div id="r_other_wrap" style="display:none;"><label>Description</label><textarea id="r_other" rows="2" placeholder="Describe how the plastic was used"></textarea></div>
+    <div id="r_brick_wrap" style="display:none;">
+      <div class="form-grid">
+        <div><label>Plastic Used (kg)</label><input id="r_kg" type="number" min="0" step="0.1" value="0" oninput="updateLiveCalc()"></div>
+        <div><label>Number of Bricks Produced</label><input id="r_bricks" type="number" min="0" step="1" value="0"></div>
+        <div><label>Cement Used (kg)</label><input id="r_cement" type="number" min="0" step="0.1" value="0"></div>
+        <div><label>Water Used in Mixing (liters)</label><input id="r_water" type="number" min="0" step="0.1" value="0"></div>
+      </div>
+      <label>Concrete Shell Used?</label>
+      <div class="radio-row">
+        <label><input type="radio" name="r_shell" value="yes" onchange="updateLiveCalc()"> Yes</label>
+        <label><input type="radio" name="r_shell" value="no" checked onchange="updateLiveCalc()"> No</label>
+      </div>
+      <label>Fiber Reinforcement Used?</label>
+      <div class="radio-row">
+        <label><input type="radio" name="r_fiber" value="yes" onchange="updateLiveCalc()"> Yes</label>
+        <label><input type="radio" name="r_fiber" value="no" checked onchange="updateLiveCalc()"> No</label>
+      </div>
+      <label><input type="checkbox" id="r_verified" style="width:auto;display:inline-block;margin-right:8px;">Teacher Verification Confirmed</label>
+    </div>
+    <div id="r_generic_wrap">
+      <label>Plastic Used (kg)</label><input id="r_kg2" type="number" min="0" step="0.1" value="0" oninput="updateLiveCalc()">
+    </div>
+    <div class="helper">25 pts/kg baseline · brick bricks earn +5 pts/kg for concrete shell and +5 pts/kg for fiber reinforcement. Cement and water used are logged for the Recycling Log and net water-footprint tracking.</div>
+    <button class="btn" ${editorDisabled()} onclick="submitRecycling()">Submit Entry</button>`;
+}
+function onRecycleTypeChange(){
+  const type = document.getElementById('r_type').value;
+  document.getElementById('r_other_wrap').style.display = type==='Other' ? 'block':'none';
+  document.getElementById('r_brick_wrap').style.display = type==='Plastic Brick' ? 'block':'none';
+  document.getElementById('r_generic_wrap').style.display = type==='Plastic Brick' ? 'none':'block';
+  updateLiveCalc();
+}
+
+/* ---- live calc ---- */
+function currentCalc(){
+  const cls = entryStudent.cls, sec = entryStudent.sec;
+  const mObj = (cls && sec) ? totalMultiplierFor(cls, sec) : {mult:1, base:1, badgeCount:0};
+  let base=0, bonus=0, kgForTrend=0;
+  if(entryActivity==='segregation'){
+    const o = parseFloat(document.getElementById('s_organic')?.value)||0;
+    const met = parseFloat(document.getElementById('s_metal')?.value)||0;
+    const p = segPlasticTotal();
+    const clean = document.querySelector('input[name="s_clean"]:checked')?.value==='yes';
+    base = o*50 + met*50 + p*50;
+    bonus = clean ? p*20 : 0;
+    kgForTrend = o+met+p;
+  } else if(entryActivity==='organic'){
+    const kg = parseFloat(document.getElementById('o_kg')?.value)||0;
+    base = kg*50;
+    kgForTrend = kg;
+  } else if(entryActivity==='recycling'){
+    const type = document.getElementById('r_type')?.value;
+    if(type==='Plastic Brick'){
+      const kg = parseFloat(document.getElementById('r_kg')?.value)||0;
+      const shell = document.querySelector('input[name="r_shell"]:checked')?.value==='yes';
+      const fiber = document.querySelector('input[name="r_fiber"]:checked')?.value==='yes';
+      base = kg*25;
+      bonus = (shell?kg*5:0) + (fiber?kg*5:0);
+      kgForTrend = kg;
+    } else {
+      const kg = parseFloat(document.getElementById('r_kg2')?.value)||0;
+      base = kg*25;
+      kgForTrend = kg;
+    }
+  }
+  const wt = wasteTrendAdjustment(cls, sec, entryActivity, kgForTrend);
+  const final = Math.round((base+bonus+wt.adj)*mObj.mult);
+  return {base:Math.round(base), bonus:Math.round(bonus), classMult:mObj.base, badgeCount:mObj.badgeCount, mult:mObj.mult, trendAdj:wt.adj, trendLabel:wt.label, final};
+}
+function updateLiveCalc(){
+  if(!document.getElementById('calc-panel')) return;
+  const totalEl = document.getElementById('s_plastic_total');
+  if(totalEl) totalEl.textContent = segPlasticTotal().toFixed(1)+' kg';
+  const c = currentCalc();
+  document.getElementById('calcBase').textContent = c.base;
+  document.getElementById('calcBonus').textContent = c.bonus;
+  document.getElementById('calcMult').textContent = '×'+c.classMult.toFixed(2);
+  document.getElementById('calcBadgeMult').textContent = c.badgeCount>0 ? `+${(c.badgeCount*BADGE_MULTIPLIER_STEP).toFixed(2)}× (${c.badgeCount} badges)` : '+0.00×';
+  const trendEl = document.getElementById('calcTrend');
+  if(trendEl){ trendEl.textContent = (c.trendAdj>0?'+':'')+c.trendAdj; trendEl.title = c.trendLabel; }
+  document.getElementById('calcFinal').textContent = c.final;
+  const map = computeAllStats();
+  const k = entryStudent.cls ? classKey(entryStudent.cls, entryStudent.sec) : null;
+  document.getElementById('calcClassTotal').textContent = (k && map[k]) ? map[k].points.toLocaleString() : '0';
+  document.getElementById('calcSchoolTotal').textContent = schoolTotals().points.toLocaleString();
+}
+
+/* ---- submit handlers ---- */
+function baseEntry(type, extra){
+  return Object.assign({
+    id: 'e'+Date.now()+Math.floor(Math.random()*1000),
+    type,
+    studentName: entryStudent.studentName,
+    admissionNo: entryStudent.admissionNo,
+    cls: entryStudent.cls, sec: entryStudent.sec,
+    house: entryStudent.house, teacher: entryStudent.teacher,
+    date: entryStudent.date, time: entryStudent.time,
+  }, extra);
+}
+async function submitSegregation(){
+  if(!requireEditor('submit this entry')) return;
+  const o = parseFloat(document.getElementById('s_organic').value)||0;
+  const met = parseFloat(document.getElementById('s_metal').value)||0;
+  const plasticBreakdown = {};
+  document.querySelectorAll('.seg-plastic-input').forEach(el=>{
+    const v = parseFloat(el.value)||0;
+    if(v>0) plasticBreakdown[el.dataset.type] = v;
+  });
+  const p = Object.values(plasticBreakdown).reduce((s,v)=>s+v,0);
+  const clean = document.querySelector('input[name="s_clean"]:checked')?.value==='yes';
+  if(o<=0 && met<=0 && p<=0){ showToast('⚠ Enter at least one waste quantity.'); return; }
+  const prevBadgeIds = prevBadgeIdsFor();
+  const c = currentCalc();
+  const entry = baseEntry('segregation', {organicKg:o, metalKg:met, plasticKg:p, plasticBreakdown, cleaned:clean, baseScore:c.base, bonusScore:c.bonus, trendAdj:c.trendAdj, trendLabel:c.trendLabel, finalScore:c.final});
+  state.entries.push(entry);
+  await saveState();
+  await afterSubmit(entry, prevBadgeIds);
+}
+async function submitOrganic(){
+  if(!requireEditor('submit this entry')) return;
+  const kg = parseFloat(document.getElementById('o_kg').value)||0;
+  if(kg<=0){ showToast('⚠ Enter waste quantity.'); return; }
+  const method = document.getElementById('o_method').value;
+  const prevBadgeIds = prevBadgeIdsFor();
+  const c = currentCalc();
+  const entry = baseEntry('organic', {kg, method, baseScore:c.base, bonusScore:c.bonus, trendAdj:c.trendAdj, trendLabel:c.trendLabel, finalScore:c.final,
+    compostEstimate: +(kg*0.35).toFixed(1), landfillDiverted:+kg.toFixed(1)});
+  state.entries.push(entry);
+  await saveState();
+  await afterSubmit(entry, prevBadgeIds);
+}
+async function submitRecycling(){
+  if(!requireEditor('submit this entry')) return;
+  const type = document.getElementById('r_type').value;
+  let kg=0, extra={};
+  if(type==='Plastic Brick'){
+    kg = parseFloat(document.getElementById('r_kg').value)||0;
+    extra = {
+      bricks: parseInt(document.getElementById('r_bricks').value)||0,
+      concreteShell: document.querySelector('input[name="r_shell"]:checked')?.value==='yes',
+      fiberReinforced: document.querySelector('input[name="r_fiber"]:checked')?.value==='yes',
+      verified: document.getElementById('r_verified').checked,
+      cementKg: parseFloat(document.getElementById('r_cement').value)||0,
+      waterUsedL: parseFloat(document.getElementById('r_water').value)||0,
+    };
+  } else {
+    kg = parseFloat(document.getElementById('r_kg2').value)||0;
+    if(type==='Other') extra.description = document.getElementById('r_other').value.trim();
+  }
+  if(kg<=0){ showToast('⚠ Enter plastic quantity.'); return; }
+  const prevBadgeIds = prevBadgeIdsFor();
+  const c = currentCalc();
+  const entry = baseEntry('recycling', Object.assign({kg, utilization:type, baseScore:c.base, bonusScore:c.bonus, trendAdj:c.trendAdj, trendLabel:c.trendLabel, finalScore:c.final}, extra));
+  state.entries.push(entry);
+  await saveState();
+  await afterSubmit(entry, prevBadgeIds);
+}
+function prevBadgeIdsFor(){
+  const map = computeAllStats();
+  const k = classKey(entryStudent.cls, entryStudent.sec);
+  return map[k] ? getClassBadges(map[k]).map(b=>b.id) : [];
+}
+async function afterSubmit(entry, prevBadgeIds){
+  showToast(`✅ Entry saved · +${entry.finalScore} points to ${entry.cls}-${entry.sec}`);
+  if(entry.trendAdj && entry.trendAdj!==0){
+    setTimeout(()=>showToast(entry.trendAdj>0 ? `🎉 ${entry.trendLabel}` : `📉 ${entry.trendLabel}`), 500);
+  }
+  const map = computeAllStats();
+  const k = classKey(entry.cls, entry.sec);
+  const stats = map[k];
+  const newBadges = getClassBadges(stats);
+  const newlyEarned = newBadges.filter(b=>!prevBadgeIds.includes(b.id));
+  const prevAvailable = availableFromEarnedIds(prevBadgeIds, entry.cls, entry.sec);
+  const wasReady = (stats.points - entry.finalScore) >= REWARD_THRESHOLD && prevAvailable.length>0;
+  const nowAvailable = getAvailableBadges(stats, entry.cls, entry.sec);
+  const isReady = stats.points >= REWARD_THRESHOLD && nowAvailable.length>0;
+  entryStep = 1; entryStudent = {}; entryActivity=null;
+  navigate('dashboard');
+  newlyEarned.forEach((b,i)=> setTimeout(()=>showBadgeNotification(entry.cls, entry.sec, b), i*400));
+  if(!wasReady && isReady){
+    setTimeout(()=>openModal(rewardUnlockModal(entry.cls, entry.sec)), newlyEarned.length ? 900 : 0);
+  }
+}
+
+/* ============ PLASTIC DELIVERY (VAULT) ============ */
+function viewDelivery(){
+  const dt = deliveryTotals();
+  const log = (state.deliveries||[]).slice().reverse();
+  const avgPrice = dt.kg>0 ? (dt.revenue/dt.kg) : 0;
+  return `
+  <h1 class="page-title">🚚 Plastic Delivery</h1>
+  <p class="page-sub">Log every handover of collected plastic to a recycling company — quantity, recipient, and revenue earned by the school.</p>
+
+  <div class="grid-8">
+    <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-val">${dt.kg.toFixed(1)} kg</div><div class="stat-label">Total Plastic Delivered</div></div>
+    <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-val">₹${dt.revenue.toLocaleString()}</div><div class="stat-label">Total Revenue Earned</div></div>
+    <div class="stat-card"><div class="stat-icon">📊</div><div class="stat-val">₹${avgPrice.toFixed(2)}/kg</div><div class="stat-label">Average Price Received</div></div>
+    <div class="stat-card"><div class="stat-icon">🧾</div><div class="stat-val">${(state.deliveries||[]).length}</div><div class="stat-label">Deliveries Logged</div></div>
+  </div>
+
+  <div class="card" style="max-width:680px;margin-bottom:22px;">
+    <h3>➕ Record a New Delivery</h3>
+    <div class="form-grid">
+      <div><label>Date Delivered</label><input id="d_date" type="date" value="${todayISO()}"></div>
+      <div><label>Delivered To (Company / Recycler)</label><input id="d_company" placeholder="e.g. Green Cycle Recyclers Pvt Ltd"></div>
+      <div><label>Kind of Plastic</label><select id="d_type" onchange="onDeliveryTypeChange()">${PLASTIC_TYPES.map(o=>`<option>${o}</option>`).join('')}</select></div>
+      <div id="d_other_wrap" style="display:none;"><label>Describe Plastic Type</label><input id="d_other" placeholder="e.g. Multi-layer chip packets"></div>
+      <div><label>Quantity Delivered (kg)</label><input id="d_kg" type="number" min="0" step="0.1" value="0"></div>
+      <div><label>Amount Received (₹)</label><input id="d_amount" type="number" min="0" step="1" value="0"></div>
+      <div><label>Vehicle / Challan No. <span style="color:var(--text-faint);font-weight:400;">(optional)</span></label><input id="d_challan" placeholder="e.g. HR-38-XX-1234"></div>
+      <div><label>Received By / Contact <span style="color:var(--text-faint);font-weight:400;">(optional)</span></label><input id="d_contact" placeholder="Company representative name"></div>
+      <div><label>Recorded By (Teacher)</label><input id="d_teacher" value="${teacherName}"></div>
+      <div><label>Payment Mode <span style="color:var(--text-faint);font-weight:400;">(optional)</span></label><select id="d_paymode"><option>Cash</option><option>Bank Transfer</option><option>Cheque</option><option>UPI</option><option>Other</option></select></div>
+    </div>
+    <label>Notes <span style="color:var(--text-faint);font-weight:400;">(optional)</span></label>
+    <textarea id="d_notes" rows="2" placeholder="Any additional necessary information"></textarea>
+    <button class="btn" ${editorDisabled()} onclick="submitDelivery()">Save Delivery Record</button>
+  </div>
+
+  <div class="card" style="margin-bottom:22px;">
+    <h3>📜 Delivery Log</h3>
+    ${log.length ? `<div style="overflow-x:auto;"><table><thead><tr>
+      <th>Date</th><th>Delivered To</th><th>Plastic Type</th><th>Qty (kg)</th><th>Amount (₹)</th><th>Challan</th><th>Recorded By</th>
+    </tr></thead><tbody>
+      ${log.map(d=>`<tr>
+        <td>${d.date}</td>
+        <td>${d.company}</td>
+        <td>${d.type==='Other' ? (d.otherDesc||'Other') : d.type}</td>
+        <td>${(d.kg||0).toFixed(1)}</td>
+        <td>₹${(d.amount||0).toLocaleString()}</td>
+        <td>${d.challan||'—'}</td>
+        <td>${d.teacher||'—'}</td>
+      </tr>`).join('')}
+    </tbody></table></div>` : `<div class="empty-state">No deliveries recorded yet.</div>`}
+  </div>
+
+  <div class="card" style="margin-bottom:22px;">
+    <h3>🏷 Recycler / Vendor Directory</h3>
+    <p style="font-size:12px;color:var(--text-dim);margin-top:-10px;">Keep vendor contact details on file. A vendor's email address must be confirmed before you can place an order on them.</p>
+    <button class="btn secondary" style="margin-bottom:14px;" ${editorDisabled()} onclick="openVendorModal()">+ Add Vendor</button>
+    ${renderVendorsTable()}
+  </div>
+
+  <div class="card">
+    <h3>📨 Order Requests</h3>
+    ${renderOrdersTable()}
+  </div>`;
+}
+function renderVendorsTable(){
+  const vendors = (state.vendors||[]).slice().reverse();
+  if(!vendors.length) return `<div class="empty-state">No vendors added yet.</div>`;
+  return `<div style="overflow-x:auto;"><table><thead><tr>
+    <th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th>Status</th><th>Actions</th>
+  </tr></thead><tbody>
+    ${vendors.map(v=>`<tr>
+      <td><strong>${v.name}</strong></td>
+      <td>${v.email||'—'}</td>
+      <td>${v.phone||'—'}</td>
+      <td style="max-width:200px;">${v.address||'—'}</td>
+      <td><span class="vendor-status ${v.confirmed?'confirmed':'unconfirmed'}">${v.confirmed?'✅ Confirmed':'⚠ Unconfirmed'}</span></td>
+      <td style="white-space:nowrap;">
+        <button class="btn secondary" style="padding:6px 10px;font-size:11.5px;" ${editorDisabled()} onclick="openVendorModal('${v.id}')">Edit</button>
+        <button class="btn" style="padding:6px 10px;font-size:11.5px;margin-left:6px;" ${editorDisabled()} ${v.confirmed?'':'disabled title="Confirm email address first"'} onclick="placeOrder('${v.id}')">📦 Place Order</button>
+      </td>
+    </tr>`).join('')}
+  </tbody></table></div>`;
+}
+function renderOrdersTable(){
+  const orders = (state.orders||[]).slice().reverse();
+  if(!orders.length) return `<div class="empty-state">No orders placed yet.</div>`;
+  const statusPill = o => o.status==='confirmed'
+      ? `<span class="pill green">Confirmed${o.received?' · Paid':''}</span>`
+      : o.status==='no_response' ? `<span class="pill gold">No Response</span>`
+      : o.status==='sending' ? `<span class="pill teal">Sending…</span>`
+      : o.status==='email_failed' ? `<span class="pill" style="background:rgba(209,75,75,0.12);color:var(--danger);">Failed${o.error?': '+o.error:''}</span>`
+      : `<span class="pill teal">Email Sent</span>`;
+  return `<div style="overflow-x:auto;"><table><thead><tr>
+    <th>Date</th><th>Vendor</th><th>Email</th><th>Status</th><th>Amount (₹)</th><th>Notes</th><th></th>
+  </tr></thead><tbody>
+    ${orders.map(o=>`<tr>
+      <td>${o.date}</td>
+      <td>${o.vendorName}</td>
+      <td>${o.email}</td>
+      <td>${statusPill(o)}</td>
+      <td>${o.amount?('₹'+o.amount.toLocaleString()):'—'}</td>
+      <td style="max-width:180px;">${o.notes||'—'}</td>
+      <td>${o.status==='email_sent' ? `<button class="btn secondary" style="padding:6px 10px;font-size:11.5px;" ${editorDisabled()} onclick="openOrderResultModal('${o.id}')">Update</button>` : ''}${o.status==='email_failed' ? `<button class="btn secondary" style="padding:6px 10px;font-size:11.5px;" ${editorDisabled()} onclick="placeOrder('${o.vendorId}')">Retry</button>` : ''}</td>
+    </tr>`).join('')}
+  </tbody></table></div>`;
+}
+function onDeliveryTypeChange(){
+  const type = document.getElementById('d_type').value;
+  document.getElementById('d_other_wrap').style.display = type==='Other' ? 'block' : 'none';
+}
+async function submitDelivery(){
+  if(!requireEditor('save a delivery record')) return;
+  const date = document.getElementById('d_date').value || todayISO();
+  const company = document.getElementById('d_company').value.trim();
+  const type = document.getElementById('d_type').value;
+  const otherDesc = document.getElementById('d_other')?.value.trim() || '';
+  const kg = parseFloat(document.getElementById('d_kg').value)||0;
+  const amount = parseFloat(document.getElementById('d_amount').value)||0;
+  const challan = document.getElementById('d_challan').value.trim();
+  const contact = document.getElementById('d_contact').value.trim();
+  const teacher = document.getElementById('d_teacher').value.trim() || teacherName;
+  const paymode = document.getElementById('d_paymode').value;
+  const notes = document.getElementById('d_notes').value.trim();
+  if(!company){ showToast('⚠ Enter who the plastic was delivered to.'); return; }
+  if(kg<=0){ showToast('⚠ Enter a valid quantity delivered.'); return; }
+  const entry = {
+    id:'d'+Date.now()+Math.floor(Math.random()*1000),
+    date, company, type, otherDesc, kg, amount, challan, contact, teacher, paymode, notes
+  };
+  state.deliveries.push(entry);
+  await saveState();
+  showToast(`✅ Delivery of ${kg.toFixed(1)} kg to ${company} saved.`);
+  navigate('delivery');
+}
+
+/* ============ CANTEEN WASTE LOG ============ */
+function counterRow(id, icon, label, value){
+  return `<div class="counter-row">
+    <div class="counter-label">${icon} ${label}</div>
+    <div class="counter-control">
+      <button type="button" class="counter-btn" ${editorDisabled()} onclick="bumpCounter('${id}',-1)">−</button>
+      <input type="number" id="${id}" class="counter-input" min="0" step="1" inputmode="numeric" value="${value}" ${editorDisabled()}>
+      <button type="button" class="counter-btn" ${editorDisabled()} onclick="bumpCounter('${id}',1)">+</button>
+    </div>
+  </div>`;
+}
+function bumpCounter(id, delta){
+  const el = document.getElementById(id);
+  if(!el) return;
+  let v = (parseInt(el.value)||0) + delta;
+  if(v<0) v = 0;
+  el.value = v;
+}
+function viewCanteen(){
+  const ct = canteenTotals();
+  const today = todayISO();
+  const todayLog = (state.canteenLogs||[]).find(c=>c.date===today);
+  const log = (state.canteenLogs||[]).slice().reverse();
+  return `
+  <h1 class="page-title">🍽 Canteen Waste Log</h1>
+  <p class="page-sub">A quick daily count of what the canteen sold and threw out. Takes about 5 minutes — fill it in once a day; today's numbers can be corrected any time before midnight.</p>
+
+  <div class="grid-8">
+    <div class="stat-card"><div class="stat-icon">🥤</div><div class="stat-val">${ct.bottles.toLocaleString()}</div><div class="stat-label">Bottles Sold (All-Time)</div></div>
+    <div class="stat-card"><div class="stat-icon">🍬</div><div class="stat-val">${ct.wrappers.toLocaleString()}</div><div class="stat-label">Wrappers Sold (All-Time)</div></div>
+    <div class="stat-card"><div class="stat-icon">♻</div><div class="stat-val">${ct.plasticKg.toFixed(1)} kg</div><div class="stat-label"><span class="info-label" onclick="openInfoModal('canteenPlastic')">Canteen Plastic Waste ℹ</span></div></div>
+    <div class="stat-card"><div class="stat-icon">🗓</div><div class="stat-val">${ct.days}</div><div class="stat-label">Days Logged</div></div>
+  </div>
+
+  <div class="card" style="max-width:640px;margin-bottom:22px;">
+    <h3>${todayLog ? '✏ Update' : '➕ Fill In'} Today's Report — ${today}</h3>
+    ${todayLog ? `<div class="helper" style="margin-top:-6px;">Already saved for today. Change a number and save again to update it — this won't create a duplicate.</div>` : `<div class="helper" style="margin-top:-6px;">Just tap + / − for each item, or type the number directly. Nothing else needed.</div>`}
+    ${counterRow('cc_bottles','🥤','Water / Cold-Drink Bottles Sold', todayLog?todayLog.bottles||0:0)}
+    ${counterRow('cc_wrappers','🍬','Chips / Snack Wrappers Sold', todayLog?todayLog.wrappers||0:0)}
+    ${counterRow('cc_tetra','🧃','Tetra Packs / Juice Cartons Sold', todayLog?todayLog.tetra||0:0)}
+    ${counterRow('cc_cups','🥤','Disposable Cups / Plates Used', todayLog?todayLog.cups||0:0)}
+    ${counterRow('cc_other','🧴','Other Plastic Items (rough count)', todayLog?todayLog.otherCount||0:0)}
+    <label style="margin-top:12px;">Leftover / Kitchen Waste Generated (kg) <span style="color:var(--text-faint);font-weight:400;">(optional)</span></label>
+    <input id="cc_foodKg" type="number" min="0" step="0.1" value="${todayLog?todayLog.foodKg||0:0}" ${editorDisabled()}>
+    <label>Marked By (Canteen Staff Name)</label>
+    <input id="cc_person" placeholder="e.g. Ramesh Ji" value="${todayLog&&todayLog.person?todayLog.person.replace(/"/g,'&quot;'):''}" ${editorDisabled()}>
+    <label>Notes <span style="color:var(--text-faint);font-weight:400;">(optional)</span></label>
+    <textarea id="cc_notes" rows="2" placeholder="Anything unusual today — event, extra footfall, holiday, etc." ${editorDisabled()}>${todayLog&&todayLog.notes?todayLog.notes:''}</textarea>
+    <button class="btn" ${editorDisabled()} style="width:100%;margin-top:6px;" onclick="submitCanteenLog()">${todayLog ? 'Update' : 'Save'} Today's Report</button>
+  </div>
+
+  <div class="card">
+    <h3>📜 Canteen Log History</h3>
+    ${log.length ? `<div style="overflow-x:auto;"><table><thead><tr>
+      <th>Date</th><th>🥤 Bottles</th><th>🍬 Wrappers</th><th>🧃 Tetra</th><th>🥤 Cups</th><th>🧴 Other</th><th>Food Waste</th><th>Plastic (kg)</th><th>Marked By</th>
+    </tr></thead><tbody>
+      ${log.map(c=>`<tr>
+        <td>${c.date}</td><td>${c.bottles||0}</td><td>${c.wrappers||0}</td><td>${c.tetra||0}</td><td>${c.cups||0}</td><td>${c.otherCount||0}</td>
+        <td>${(c.foodKg||0).toFixed(1)} kg</td><td>${canteenEntryPlasticKg(c).toFixed(2)}</td><td>${c.person||'—'}</td>
+      </tr>`).join('')}
+    </tbody></table></div>` : `<div class="empty-state">No canteen reports logged yet. Fill in today's report above to get started.</div>`}
+  </div>`;
+}
+async function submitCanteenLog(){
+  if(!requireEditor('save the canteen report')) return;
+  const date = todayISO();
+  const bottles = Math.max(0, parseInt(document.getElementById('cc_bottles').value)||0);
+  const wrappers = Math.max(0, parseInt(document.getElementById('cc_wrappers').value)||0);
+  const tetra = Math.max(0, parseInt(document.getElementById('cc_tetra').value)||0);
+  const cups = Math.max(0, parseInt(document.getElementById('cc_cups').value)||0);
+  const otherCount = Math.max(0, parseInt(document.getElementById('cc_other').value)||0);
+  const foodKg = Math.max(0, parseFloat(document.getElementById('cc_foodKg').value)||0);
+  const person = document.getElementById('cc_person').value.trim();
+  const notes = document.getElementById('cc_notes').value.trim();
+  if(!state.canteenLogs) state.canteenLogs = [];
+  const idx = state.canteenLogs.findIndex(c=>c.date===date);
+  const entry = { id: idx>=0 ? state.canteenLogs[idx].id : ('c'+Date.now()+Math.floor(Math.random()*1000)), date, bottles, wrappers, tetra, cups, otherCount, foodKg, person, notes };
+  if(idx>=0) state.canteenLogs[idx] = entry; else state.canteenLogs.push(entry);
+  await saveState();
+  showToast(`✅ Canteen report for ${date} saved.`);
+  navigate('canteen');
+}
+
+/* ============ VENDOR EDIT / EMAIL CONFIRM / ORDER FLOW ============ */
+function openVendorModal(vendorId){
+  if(!requireEditor('edit vendor details')) return;
+  const v = vendorId ? (state.vendors||[]).find(x=>x.id===vendorId) : null;
+  const draft = v || {id:null, name:'', phone:'', address:''};
+  openModal(vendorFormHtml(draft, vendorId));
+}
+function vendorFormHtml(v, vendorId){
+  return `
+    <span class="modal-close-x" onclick="closeModal()">✕</span>
+    <h3>${vendorId ? '✏ Edit Vendor' : '➕ Add Vendor'}</h3>
+    <label>Vendor / Recycler Name</label>
+    <input id="vf_name" value="${(v.name||'').replace(/"/g,'&quot;')}" placeholder="e.g. Green Cycle Recyclers Pvt Ltd">
+    <label>Email Address</label>
+    <input id="vf_email" type="email" value="${(v.email||'').replace(/"/g,'&quot;')}" placeholder="orders@vendorname.com">
+    <label>Phone Number <span style="color:var(--text-faint);font-weight:400;">(optional, for reference only)</span></label>
+    <input id="vf_phone" value="${v.phone||''}" maxlength="10" placeholder="10-digit mobile number">
+    <label>Address <span style="color:var(--text-faint);font-weight:400;">(optional)</span></label>
+    <textarea id="vf_address" rows="2" placeholder="Vendor address">${v.address||''}</textarea>
+    <button class="btn" style="width:100%;" onclick="proceedVendorSave('${vendorId||''}')">Save & Continue</button>
+  `;
+}
+function proceedVendorSave(vendorId){
+  const name = document.getElementById('vf_name').value.trim();
+  const email = document.getElementById('vf_email').value.trim();
+  const phone = digitsOnly(document.getElementById('vf_phone').value);
+  const address = document.getElementById('vf_address').value.trim();
+  if(!name){ showToast('⚠ Enter the vendor name.'); return; }
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showToast('⚠ Enter a valid email address.'); return; }
+  pendingVendorEdit = { id: vendorId || ('v'+Date.now()+Math.floor(Math.random()*1000)), name, email, phone, address, isNew: !vendorId };
+  openModal(`
+    <span class="modal-close-x" onclick="closeModal()">✕</span>
+    <h3>📧 Confirm Vendor Email</h3>
+    <p style="font-size:13px;color:var(--text-dim);">Order notifications for <strong>${pendingVendorEdit.name}</strong> will be sent to this address:</p>
+    <div class="multiplier-badge" style="width:100%;justify-content:center;font-size:16px;">${pendingVendorEdit.email}</div>
+    <p style="font-size:12px;color:var(--text-faint);">Please double-check this is correct before confirming.</p>
+    <div style="display:flex;gap:10px;margin-top:6px;">
+      <button class="btn secondary" style="flex:1;" onclick="backToVendorEdit()">✏ Edit Again</button>
+      <button class="btn" style="flex:1;" onclick="confirmVendorPhone()">✅ Confirm Email</button>
+    </div>
+  `);
+}
+function backToVendorEdit(){
+  if(!pendingVendorEdit) return;
+  openModal(vendorFormHtml(pendingVendorEdit, pendingVendorEdit.isNew ? null : pendingVendorEdit.id));
+}
+async function confirmVendorPhone(){
+  if(!pendingVendorEdit) return;
+  const v = pendingVendorEdit;
+  const idx = (state.vendors||[]).findIndex(x=>x.id===v.id);
+  const vendorObj = {id:v.id, name:v.name, email:v.email, phone:v.phone, address:v.address, confirmed:true, confirmedAt:new Date().toISOString()};
+  if(idx>=0) state.vendors[idx] = vendorObj; else state.vendors.push(vendorObj);
+  await saveState();
+  pendingVendorEdit = null;
+  closeModal();
+  showToast(`✅ ${vendorObj.name} saved — email ${vendorObj.email} confirmed.`);
+  navigate('delivery');
+}
+function placeOrder(vendorId){
+  if(!requireEditor('place an order')) return;
+  const v = (state.vendors||[]).find(x=>x.id===vendorId);
+  if(!v){ showToast('⚠ Vendor not found.'); return; }
+  if(!v.confirmed){ showToast('⚠ Confirm this vendor\'s email address before placing an order.'); return; }
+  if(!EMAILJS_PUBLIC_KEY || !EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID){
+    showToast('⚠ Email sending not configured yet — see the EMAILJS_CONFIG note in the code.');
+    return;
+  }
+  pendingOrder = { vendorId: v.id };
+  openModal(`
+    <span class="modal-close-x" onclick="closeModal()">✕</span>
+    <h3>📦 Place Order — ${v.name}</h3>
+    <p style="font-size:12.5px;color:var(--text-dim);margin-top:-8px;">Tell the vendor what's ready for pickup — this goes straight into the email.</p>
+    <label>Kind of Item</label>
+    <select id="po_itemType">
+      <option value="Segregated Plastic Waste">Segregated Plastic Waste</option>
+      <option value="Cleaned Plastic Bottles">Cleaned Plastic Bottles</option>
+      <option value="Mixed Recyclables">Mixed Recyclables</option>
+      <option value="Other">Other</option>
+    </select>
+    <label>Approximate Amount (kg)</label>
+    <input id="po_amountKg" type="number" min="0" step="0.1" placeholder="e.g. 25">
+    <label>Any extra note <span style="color:var(--text-faint);font-weight:400;">(optional)</span></label>
+    <textarea id="po_note" rows="2" placeholder="e.g. Please bring your own sacks, available after 2pm"></textarea>
+    <button class="btn" style="width:100%;" onclick="confirmPlaceOrder()">📧 Send Pickup Request</button>
+  `);
+}
+async function confirmPlaceOrder(){
+  if(!pendingOrder) return;
+  const v = (state.vendors||[]).find(x=>x.id===pendingOrder.vendorId);
+  if(!v){ showToast('⚠ Vendor not found.'); closeModal(); pendingOrder=null; return; }
+  const itemType = document.getElementById('po_itemType').value;
+  const amountKg = parseFloat(document.getElementById('po_amountKg').value) || 0;
+  const note = document.getElementById('po_note').value.trim();
+  if(amountKg<=0){ showToast('⚠ Enter the approximate amount ready for pickup.'); return; }
+  closeModal();
+  const order = {
+    id:'o'+Date.now()+Math.floor(Math.random()*1000),
+    vendorId:v.id, vendorName:v.name, email:v.email, itemType, amountKg, note,
+    date: todayISO(), placedBy: teacherName, status:'sending'
+  };
+  state.orders.push(order);
+  await saveState();
+  pendingOrder = null;
+  navigate('delivery');
+  showToast(`⏳ Sending email to ${v.email}…`);
+  const message = `Order request: ${v.name}, please arrange pickup of approximately ${amountKg} kg of ${itemType} from our school.${note ? ' Note: '+note : ''} Reply to this email to confirm. - Zero Waste Initiative`;
+  try{
+    const res = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      to_email: v.email, vendor_name: v.name, order_message: message, order_id: order.id
+    });
+    const idx = state.orders.findIndex(o=>o.id===order.id);
+    if(res && res.status===200){
+      if(idx>=0){ state.orders[idx].status = 'email_sent'; }
+      showToast(`📩 Email sent to ${v.email} placing an order with ${v.name}.`);
+      setTimeout(()=>openOrderResultModal(order.id), 800);
+    } else {
+      if(idx>=0){ state.orders[idx].status = 'email_failed'; state.orders[idx].error = (res && res.text) || 'Unknown error'; }
+      showToast(`❌ Email failed to send: ${(res && res.text) || 'unknown error'}. You can retry from the order row.`);
+    }
+    await saveState();
+    navigate('delivery');
+  }catch(e){
+    const idx = state.orders.findIndex(o=>o.id===order.id);
+    if(idx>=0){ state.orders[idx].status = 'email_failed'; state.orders[idx].error = (e && e.text) || 'Network error'; }
+    await saveState();
+    showToast(`❌ Could not send the email: ${(e && e.text) || 'network error'}. Check your connection and try again.`);
+    navigate('delivery');
+  }
+}
+function openOrderResultModal(orderId){
+  const o = (state.orders||[]).find(x=>x.id===orderId);
+  if(!o) return;
+  openModal(`
+    <span class="modal-close-x" onclick="closeModal()">✕</span>
+    <h3>📦 Confirm Order Outcome</h3>
+    <p style="font-size:12.5px;color:var(--text-dim);margin-top:-8px;">Order placed with <strong>${o.vendorName}</strong> (${o.email}) via email on ${o.date}. Record what happened once the vendor responds.</p>
+    <div class="radio-row">
+      <label><input type="radio" name="ord_status" value="confirmed" checked> Order confirmed by vendor</label>
+      <label><input type="radio" name="ord_status" value="no_response"> No response / declined</label>
+    </div>
+    <label>Money Received (₹) <span style="color:var(--text-faint);font-weight:400;">(if any advance/payment settled)</span></label>
+    <input id="ord_amount" type="number" min="0" step="1" value="0">
+    <div class="radio-row">
+      <label><input type="radio" name="ord_received" value="yes"> Payment received</label>
+      <label><input type="radio" name="ord_received" value="no" checked> Payment pending</label>
+    </div>
+    <label>Notes</label>
+    <textarea id="ord_notes" rows="2" placeholder="Pickup time, quantity agreed, etc."></textarea>
+    <button class="btn" style="width:100%;" onclick="submitOrderResult('${o.id}')">Save Order Outcome</button>
+  `);
+}
+async function submitOrderResult(orderId){
+  if(!requireEditor('update an order')) return;
+  const o = (state.orders||[]).find(x=>x.id===orderId);
+  if(!o) return;
+  const status = document.querySelector('input[name="ord_status"]:checked')?.value || 'confirmed';
+  const received = document.querySelector('input[name="ord_received"]:checked')?.value === 'yes';
+  const amount = parseFloat(document.getElementById('ord_amount').value)||0;
+  const notes = document.getElementById('ord_notes').value.trim();
+  o.status = status; o.received = received; o.amount = amount; o.notes = notes; o.confirmedAt = new Date().toISOString();
+  await saveState();
+  closeModal();
+  showToast(`✅ Order with ${o.vendorName} updated.`);
+  navigate('delivery');
+}
+
+/* ============ LEADERBOARD ============ */
+function viewLeaderboard(){
+  const map = computeAllStats();
+  const ranked = Object.values(map).filter(m=>m.entryCount>0).sort((a,b)=>b.points-a.points);
+  return `
+  <h1 class="page-title">Leaderboard</h1>
+  <p class="page-sub">Rankings across every class and section · rank movement & streaks tracked monthly.</p>
+  <div class="card">
+    <div style="overflow-x:auto;">
+    ${ranked.length ? `<table><thead><tr>
+      <th>Rank</th><th>Class</th><th>Points</th><th>Plastic</th><th>Organic</th><th>Recycling</th><th>Progress</th><th>Badges</th><th>Monthly Streak</th><th>Suggestion</th><th>History</th>
+    </tr></thead><tbody>
+    ${ranked.map((r,i)=>{
+      const rank = i+1;
+      const pct = Math.min(100, Math.round(((r.points % REWARD_THRESHOLD) / REWARD_THRESHOLD)*100));
+      const earned = getClassBadges(r);
+      const move = rankMovement(r.cls, r.sec, rank);
+      const moveHtml = move===null ? `<span style="color:var(--text-faint);font-size:10.5px;">new</span>` : move>0 ? `<span style="color:var(--green);font-size:10.5px;">▲${move}</span>` : move<0 ? `<span style="color:var(--danger);font-size:10.5px;">▼${Math.abs(move)}</span>` : `<span style="color:var(--text-faint);font-size:10.5px;">—</span>`;
+      const streak = monthlyStreak(r.entries);
+      const sugg = suggestionFor(r);
+      return `<tr>
+        <td class="rank-badge medal">${medal(i)}<br>${moveHtml}</td>
+        <td><strong>${r.cls}-${r.sec}</strong></td>
+        <td>${r.points.toLocaleString()}</td>
+        <td>${r.plastic.toFixed(1)} kg</td>
+        <td>${r.organic.toFixed(1)} kg</td>
+        <td>${r.recycleCount}</td>
+        <td><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></td>
+        <td><div class="badge-row">${earned.map(b=>`<span title="${b.name}: ${b.desc}" style="cursor:help;">${b.icon}</span>`).join('') || '—'}</div></td>
+        <td>${streak>0 ? `🔥 ${streak} mo` : '—'}</td>
+        <td style="font-size:11.5px;color:var(--text-dim);max-width:170px;">${sugg}</td>
+        <td><button class="btn secondary" style="padding:6px 12px;font-size:11.5px;" onclick="openClassHistory('${r.cls}','${r.sec}')">View</button></td>
+      </tr>`;
+    }).join('')}
+    </tbody></table>` : `<div class="empty-state">No class has recorded activity yet.</div>`}
+    </div>
+  </div>
+  <div class="card" style="margin-top:20px;">
+    <h3>🏅 Badge Guide</h3>
+    <p style="font-size:12px;color:var(--text-dim);margin-top:-8px;">Badges are deliberately hard to earn. Each one adds a permanent +${(BADGE_MULTIPLIER_STEP*100).toFixed(0)}% points multiplier for that class, and can be used once to unlock a reward redemption.</p>
+    <table><thead><tr><th>Badge</th><th>Name</th><th>Requirement</th></tr></thead><tbody>
+      ${BADGES.map(b=>`<tr><td style="font-size:20px;">${b.icon}</td><td><strong>${b.name}</strong></td><td style="color:var(--text-dim);font-size:12.5px;">${b.desc}</td></tr>`).join('')}
+    </tbody></table>
+  </div>`;
+}
+function openClassHistory(cls, sec){
+  const map = computeAllStats();
+  const k = classKey(cls, sec);
+  const stats = map[k];
+  const ranked = Object.values(map).filter(m=>m.entryCount>0).sort((a,b)=>b.points-a.points);
+  const rank = ranked.findIndex(m=>m.cls===cls && m.sec===sec) + 1;
+  const entries = (stats.entries||[]).slice().reverse();
+  const redemptions = state.redemptions.filter(r=>r.cls===cls && r.sec===sec);
+  const badges = getClassBadges(stats);
+  openModal(`
+    <span class="modal-close-x" onclick="closeModal()">✕</span>
+    <h3>📖 Class ${cls}-${sec} History</h3>
+    <p style="font-size:12.5px;color:var(--text-dim);margin-top:-8px;">Rank #${rank||'—'} · ${stats.points.toLocaleString()} points · ${stats.entryCount} entries · ${stats.plasticRecycled.toFixed(1)} kg recycled</p>
+    <div style="max-height:58vh;overflow-y:auto;margin-top:10px;">
+      <h4 style="font-size:12.5px;margin:12px 0 6px;color:var(--text-dim);">All Entries</h4>
+      ${entries.length ? entries.map(e=>`
+        <div class="activity-item">
+          <span>${e.date} · ${e.studentName} · ${activityLabel(e.type)} · logged by ${e.teacher||'—'}${e.type==='recycling' && e.cementKg!=null ? ` · 🧱${e.cementKg.toFixed(1)}kg cement · 💧${(e.waterUsedL||0).toFixed(1)}L water` : ''}${e.trendAdj && e.trendAdj!==0 ? ` · <span title="${e.trendLabel}" style="cursor:help;color:${e.trendAdj>0?'var(--green)':'var(--danger)'};">${e.trendAdj>0?'+':''}${e.trendAdj} grace/penalty</span>` : ''}</span>
+          <span class="pill green">+${e.finalScore}</span>
+        </div>`).join('') : `<div class="empty-state">No entries yet.</div>`}
+      <h4 style="font-size:12.5px;margin:16px 0 6px;color:var(--text-dim);">Redemptions</h4>
+      ${redemptions.length ? redemptions.map(r=>`<div class="activity-item"><span>${r.date} · ${r.rewardName}</span><span class="pill gold">-${r.cost}</span></div>`).join('') : `<div class="empty-state">No rewards redeemed yet.</div>`}
+      <h4 style="font-size:12.5px;margin:16px 0 6px;color:var(--text-dim);">Badges Earned</h4>
+      <div class="badge-row">${badges.length ? badges.map(b=>`<span class="badge-chip" title="${b.desc}">${b.icon} ${b.name}</span>`).join('') : '<span style="font-size:12px;color:var(--text-faint);">None yet</span>'}</div>
+    </div>
+  `);
+}
+
+/* ============ REWARDS ============ */
+let pendingReward = null;
+function viewRewards(){
+  const map = computeAllStats();
+  const ready = [], needsBadge = [];
+  Object.values(map).forEach(m=>{
+    if(m.entryCount===0) return;
+    const avail = getAvailableBadges(m, m.cls, m.sec);
+    if(m.points >= REWARD_THRESHOLD && avail.length>0) ready.push(Object.assign({}, m, {avail}));
+    else if(m.points >= REWARD_THRESHOLD && avail.length===0) needsBadge.push(m);
+  });
+  const redemptions = state.redemptions.slice(-8).reverse();
+  return `
+  <h1 class="page-title">Reward Centre</h1>
+  <p class="page-sub">Classes need ${REWARD_THRESHOLD.toLocaleString()} points <strong>and</strong> an unused badge to redeem. Each badge unlocks one reward, once.</p>
+  ${ready.map(e=>`
+    <div class="unlock-banner">
+      <div>🎉 <strong>Class ${e.cls}-${e.sec}</strong> can redeem now — will use ${e.avail[0].icon} ${e.avail[0].name} badge</div>
+      <select id="rewardSel_${e.cls}${e.sec}" style="width:auto;margin:0;">${REWARDS_CATALOG.map(r=>`<option value="${r.id}">${r.icon} ${r.name}</option>`).join('')}</select>
+      <button class="btn" ${editorDisabled()} onclick="startRedeem('${e.cls}','${e.sec}')">Redeem ${REWARD_THRESHOLD.toLocaleString()} pts</button>
+    </div>`).join('')}
+  ${needsBadge.map(e=>`
+    <div class="unlock-banner" style="opacity:.7;">
+      <div>🔒 <strong>Class ${e.cls}-${e.sec}</strong> has ${e.points.toLocaleString()} pts but needs an unused badge to redeem — see the Badge Guide on Leaderboard.</div>
+    </div>`).join('')}
+  ${(!ready.length && !needsBadge.length) ? `<div class="empty-state">No class has reached ${REWARD_THRESHOLD.toLocaleString()} points yet — keep logging activities!</div>` : ''}
+
+  <div class="card" style="margin-bottom:20px;margin-top:${(ready.length||needsBadge.length)?'20px':'0'};">
+    <h3>🎁 Available Rewards</h3>
+    <div class="reward-cards">
+      ${REWARDS_CATALOG.map(r=>`<div class="reward-card"><div class="ic">${r.icon}</div><h4>${r.name}</h4><p>${r.desc}</p></div>`).join('')}
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📜 Redemption History</h3>
+    ${redemptions.length ? `<table><thead><tr><th>Class</th><th>Reward</th><th>Cost</th><th>Date</th><th>Remarks</th></tr></thead><tbody>
+      ${redemptions.map(r=>`<tr><td>${r.cls}-${r.sec}</td><td>${r.rewardName}</td><td>-${r.cost}</td><td>${r.date}</td><td>${r.remarks||'—'}</td></tr>`).join('')}
+    </tbody></table>` : `<div class="empty-state">No rewards redeemed yet.</div>`}
+  </div>`;
+}
+function startRedeem(cls, sec){
+  if(!requireEditor('redeem a reward')) return;
+  const sel = document.getElementById(`rewardSel_${cls}${sec}`);
+  const rewardId = sel.value;
+  const reward = REWARDS_CATALOG.find(r=>r.id===rewardId);
+  const map = computeAllStats();
+  const stats = map[classKey(cls,sec)];
+  const avail = getAvailableBadges(stats, cls, sec);
+  if(!avail.length){ showToast('⚠ No unused badge available for this class.'); return; }
+  pendingReward = {cls, sec, reward, badge:avail[0]};
+  if(reward.needsForm){
+    openModal(gamesPeriodModal());
+  } else {
+    openModal(confirmRedeemModal());
+  }
+}
+function confirmRedeemModal(){
+  const {cls,sec,reward,badge} = pendingReward;
+  return `
+    <span class="modal-close-x" onclick="closeModal()">✕</span>
+    <h3>${reward.icon} Redeem: ${reward.name}</h3>
+    <p style="color:var(--text-dim);font-size:13px;">Class ${cls}-${sec} will spend ${REWARD_THRESHOLD.toLocaleString()} points and use its ${badge.icon} ${badge.name} badge (one-time use) on this reward.</p>
+    <label>Remarks (optional)</label>
+    <textarea id="rd_remarks" rows="2"></textarea>
+    <button class="btn" style="width:100%;" onclick="confirmRedeem()">Confirm Redemption</button>`;
+}
+function gamesPeriodModal(){
+  const {badge} = pendingReward;
+  const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  return `
+    <span class="modal-close-x" onclick="closeModal()">✕</span>
+    <h3>🎮 Extra Games Period</h3>
+    <p style="color:var(--text-dim);font-size:12.5px;margin-top:-8px;">Will use the ${badge.icon} ${badge.name} badge (one-time use).</p>
+    <label>Day</label>
+    <select id="rd_day">${days.map(d=>`<option>${d}</option>`).join('')}</select>
+    <label>Games Period Number</label>
+    <select id="rd_period">${[1,2,3,4,5,6,7].map(n=>`<option>${n}</option>`).join('')}</select>
+    <label><input type="checkbox" id="rd_approval" style="width:auto;display:inline-block;margin-right:8px;">Teacher Approval Confirmed</label>
+    <label>Remarks</label>
+    <textarea id="rd_remarks" rows="2"></textarea>
+    <button class="btn" style="width:100%;" onclick="confirmRedeem()">Confirm Redemption</button>`;
+}
+async function confirmRedeem(){
+  const {cls,sec,reward,badge} = pendingReward;
+  const remarks = document.getElementById('rd_remarks')?.value || '';
+  let details = '';
+  if(reward.needsForm){
+    if(!document.getElementById('rd_approval').checked){ showToast('⚠ Teacher approval is required.'); return; }
+    details = ` (${document.getElementById('rd_day').value}, Period ${document.getElementById('rd_period').value})`;
+  }
+  state.redemptions.push({
+    id:'r'+Date.now(), cls, sec, rewardId:reward.id, rewardName:reward.name+details,
+    cost:REWARD_THRESHOLD, date:todayISO(), remarks
+  });
+  state.badgeRedemptions.push({ id:'br'+Date.now(), cls, sec, badgeId:badge.id, date:todayISO() });
+  await saveState();
+  closeModal();
+  showToast(`🎉 ${reward.name} redeemed for Class ${cls}-${sec}! (${badge.name} badge used)`);
+  navigate('rewards');
+}
+function rewardUnlockModal(cls,sec){
+  return `
+    <span class="modal-close-x" onclick="closeModal()">✕</span>
+    <div style="text-align:center;">
+      <div style="font-size:40px;">🎉</div>
+      <h3>Congratulations!</h3>
+      <p style="color:var(--text-dim);font-size:13.5px;">Class ${cls}-${sec} has the points and a badge ready — a reward can now be redeemed!</p>
+      <button class="btn" style="width:100%;margin-top:10px;" onclick="closeModal();navigate('rewards');">View Rewards</button>
+    </div>`;
+}
+
+/* ============ REPORTS ============ */
+let activeReportType = 'Daily Report';
+const REPORT_TYPES = ['Daily Report','Weekly Report','Monthly Sustainability Report','Plastic Collection Report','Organic Waste Report','Recycling Activity Report','Plastic Delivery Report','Reward Redemption Report','Class Performance Report','Annual Environmental Summary'];
+function viewReports(){
+  const t = schoolTotals();
+  const co2 = co2FromPlasticKg(t.plastic);
+  const trees = treesEquivalent(co2);
+  const waterSaved = Math.max(0, Math.round(waterSavedFromPlasticKg(t.plastic) - t.waterUsed));
+  const participation = t.students.size;
+  return `
+  <h1 class="page-title">Reports & Analytics</h1>
+  <p class="page-sub">Generate reports and monitor the school's environmental impact.</p>
+
+  <div class="card" style="margin-bottom:20px;">
+    <h3>🌍 Environmental Impact Panel</h3>
+    <div class="grid-8" style="margin-bottom:0;">
+      <div class="stat-card"><div class="stat-icon">♻</div><div class="stat-val">${t.plastic.toFixed(1)} kg</div><div class="stat-label">Plastic Diverted from Landfill</div></div>
+      <div class="stat-card"><div class="stat-icon">🌱</div><div class="stat-val">${t.organic.toFixed(1)} kg</div><div class="stat-label">Organic Waste Converted to Compost</div></div>
+      <div class="stat-card"><div class="stat-icon">📉</div><div class="stat-val">${(t.plastic+t.organic).toFixed(1)} kg</div><div class="stat-label">Est. Waste Reduction to Disposal</div></div>
+      <div class="stat-card"><div class="stat-icon">🌍</div><div class="stat-val">${co2.toFixed(1)} kg</div><div class="stat-label">CO₂e Avoided from Plastic Bottles</div></div>
+      <div class="stat-card"><div class="stat-icon">💧</div><div class="stat-val">${waterSaved.toLocaleString()} L</div><div class="stat-label">Water Footprint Saved (net)</div></div>
+      <div class="stat-card"><div class="stat-icon">💵</div><div class="stat-val">${t.plasticDelivered.toFixed(1)} kg</div><div class="stat-label">Plastic Sold to Recyclers</div></div>
+      <div class="stat-card"><div class="stat-icon">🔩</div><div class="stat-val">${t.metal.toFixed(1)} kg</div><div class="stat-label">Metal Waste Segregated</div></div>
+      <div class="stat-card"><div class="stat-icon">🌾</div><div class="stat-val">₹${Math.round(t.manureCostSaved).toLocaleString()}</div><div class="stat-label">Manure Cost Saved</div></div>
+      <div class="stat-card"><div class="stat-icon">🌳</div><div class="stat-val">≈${trees}</div><div class="stat-label">Trees Equivalent (estimate)</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px;">
+    <h3>🧱 Plastic Recycling Log</h3>
+    <p style="font-size:12px;color:var(--text-dim);margin-top:-8px;">Every recycling entry, with cement and water used in brick-making.</p>
+    <div style="overflow-x:auto;">
+    ${(()=>{
+      const recEntries = state.entries.filter(e=>e.type==='recycling').slice(-25).reverse();
+      if(!recEntries.length) return `<div class="empty-state">No recycling entries logged yet.</div>`;
+      return `<table><thead><tr><th>Date</th><th>Class</th><th>Utilization</th><th>Plastic (kg)</th><th>Cement (kg)</th><th>Water (L)</th><th>Bricks</th></tr></thead><tbody>
+        ${recEntries.map(e=>`<tr>
+          <td>${e.date}</td>
+          <td>${e.cls}-${e.sec}</td>
+          <td>${e.utilization}</td>
+          <td>${(e.kg||0).toFixed(1)}</td>
+          <td>${e.cementKg!=null ? e.cementKg.toFixed(1) : '—'}</td>
+          <td>${e.waterUsedL!=null ? e.waterUsedL.toFixed(1) : '—'}</td>
+          <td>${e.bricks!=null ? e.bricks : '—'}</td>
+        </tr>`).join('')}
+      </tbody></table>`;
+    })()}
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px;">
+    <h3>📑 Generate a Report</h3>
+    <div class="report-grid">
+      ${REPORT_TYPES.map(r=>`<div class="report-type ${activeReportType===r?'active':''}" onclick="setReportType('${r}')">${r}</div>`).join('')}
+    </div>
+    <button class="btn" onclick="exportCSV()">⬇ Export ${activeReportType} to Excel (CSV)</button>
+  </div>
+
+  <div class="section-row" style="margin-bottom:20px;">
+    <div class="card">
+      <h3>♻ Plastic Collected by Class</h3>
+      <div id="chartBarPlastic" class="bar-chart"></div>
+    </div>
+    <div class="card">
+      <h3>🌱 Organic vs Plastic Split</h3>
+      <div id="chartDonut" class="donut-wrap"></div>
+    </div>
+  </div>
+  <div class="section-row">
+    <div class="card">
+      <h3>🏆 Class Rankings by Points</h3>
+      <div id="chartBarRank" class="bar-chart"></div>
+    </div>
+    <div class="card">
+      <h3>🎁 Reward Redemption Trends</h3>
+      <div id="chartBarRedeem" class="bar-chart"></div>
+    </div>
+  </div>`;
+}
+function setReportType(r){ activeReportType = r; renderMain(); }
+function renderReportCharts(){
+  const map = computeAllStats();
+  const active = Object.values(map).filter(m=>m.entryCount>0 || true).sort((a,b)=>b.points-a.points);
+  const byClass = {};
+  CLASSES.forEach(c=>{ byClass[c.name] = Object.values(map).filter(m=>m.cls===c.name).reduce((s,m)=>s+m.plastic,0); });
+  const maxPlastic = Math.max(1, ...Object.values(byClass));
+  document.getElementById('chartBarPlastic').innerHTML = Object.entries(byClass).map(([cls,val])=>`
+    <div class="bar-col"><strong>${val.toFixed(0)}</strong><div class="bar-fill" style="height:${(val/maxPlastic*100)||0}%"></div><span>${cls}</span></div>`).join('');
+
+  const t = schoolTotals();
+  const totalWaste = t.plastic + t.organic || 1;
+  const plasticPct = Math.round((t.plastic/totalWaste)*100);
+  document.getElementById('chartDonut').innerHTML = `
+    <div class="donut" style="background:conic-gradient(var(--green) 0 ${plasticPct}%, var(--teal) ${plasticPct}% 100%);"></div>
+    <div>
+      <div style="font-size:12.5px;margin-bottom:8px;"><span class="legend-dot" style="background:var(--green);"></span>Plastic — ${t.plastic.toFixed(1)} kg (${plasticPct}%)</div>
+      <div style="font-size:12.5px;"><span class="legend-dot" style="background:var(--teal);"></span>Organic — ${t.organic.toFixed(1)} kg (${100-plasticPct}%)</div>
+    </div>`;
+
+  const rankTop = active.filter(m=>m.entryCount>0).slice(0,7);
+  const maxPts = Math.max(1, ...rankTop.map(m=>m.points));
+  document.getElementById('chartBarRank').innerHTML = rankTop.length ? rankTop.map(m=>`
+    <div class="bar-col"><strong>${m.points}</strong><div class="bar-fill" style="height:${(m.points/maxPts*100)||0}%"></div><span>${m.cls}-${m.sec}</span></div>`).join('') : `<div class="empty-state">No data yet.</div>`;
+
+  const redeemByMonth = {};
+  state.redemptions.forEach(r=>{ const mo = (r.date||'').slice(0,7)||'—'; redeemByMonth[mo]=(redeemByMonth[mo]||0)+1; });
+  const entries2 = Object.entries(redeemByMonth);
+  const maxR = Math.max(1, ...entries2.map(e=>e[1]));
+  document.getElementById('chartBarRedeem').innerHTML = entries2.length ? entries2.map(([mo,val])=>`
+    <div class="bar-col"><strong>${val}</strong><div class="bar-fill" style="height:${(val/maxR*100)}%"></div><span>${mo}</span></div>`).join('') : `<div class="empty-state">No rewards redeemed yet.</div>`;
+}
+function exportCSV(){
+  let rows = [];
+  if(activeReportType==='Plastic Delivery Report'){
+    rows = [['Date','Delivered To','Plastic Type','Quantity (kg)','Amount Received (₹)','Challan/Vehicle No.','Payment Mode','Recorded By','Notes'],
+      ...state.deliveries.map(d=>[d.date, d.company, d.type==='Other'?(d.otherDesc||'Other'):d.type, (d.kg||0).toFixed(1), d.amount||0, d.challan||'', d.paymode||'', d.teacher||'', d.notes||''])];
+  } else if(activeReportType==='Reward Redemption Report'){
+    rows = [['Class','Reward','Cost','Date','Remarks'], ...state.redemptions.map(r=>[r.cls+'-'+r.sec, r.rewardName, r.cost, r.date, r.remarks||''])];
+  } else if(activeReportType==='Class Performance Report' || activeReportType==='Annual Environmental Summary'){
+    const map = computeAllStats();
+    rows = [['Class','Points','Plastic (kg)','Organic (kg)','Metal (kg)','Plastic Recycled (kg)','Recycling Activities','Students'],
+      ...Object.values(map).map(m=>[m.cls+'-'+m.sec, m.points, m.plastic.toFixed(1), m.organic.toFixed(1), m.metal.toFixed(1), m.plasticRecycled.toFixed(1), m.recycleCount, m.students.size])];
+  } else {
+    rows = [['Date','Time','Student','Class','Section','Type','Details','Points'],
+      ...state.entries.map(e=>[e.date,e.time,e.studentName,e.cls,e.sec,e.type,
+        e.type==='segregation'?`Organic ${e.organicKg}kg / Metal ${e.metalKg||0}kg / Plastic ${e.plasticKg}kg${e.plasticBreakdown && Object.keys(e.plasticBreakdown).length ? ` (${Object.entries(e.plasticBreakdown).map(([t,k])=>`${t}: ${k}kg`).join(', ')})` : ''}`:e.type==='organic'?`${e.kg}kg via ${e.method}`:`${e.kg}kg → ${e.utilization}${e.cementKg!=null?` (cement ${e.cementKg}kg, water ${e.waterUsedL}L)`:''}`,
+        e.finalScore])];
+  }
+  const csv = rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = activeReportType.replace(/\s+/g,'_')+'.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('⬇ Report exported.');
+}
+
+/* ============ SETTINGS / ABOUT ============ */
+function viewSettings(){
+  return `
+  <h1 class="page-title">Settings</h1>
+  <p class="page-sub">Personalize your session.</p>
+  <div class="card" style="max-width:480px;">
+    <label>Teacher Name</label>
+    <input id="set_teacher" value="${teacherName}">
+    <button class="btn" ${editorDisabled()} onclick="saveTeacherName(document.getElementById('set_teacher').value.trim()||'Teacher'); showToast('✅ Saved.')">Save</button>
+  </div>
+  <div class="card" style="max-width:480px;margin-top:16px;">
+    <h3>🏫 School Logo</h3>
+    <p style="font-size:12.5px;color:var(--text-dim);margin-top:-8px;">Upload your school's official logo (PNG/JPG/SVG). It's shared — everyone using this app will see it in the header and splash screen.</p>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+      <div style="width:56px;height:56px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--bg-raised);" id="logoPreview">${currentLogoDataUrl ? `<img src="${currentLogoDataUrl}" style="width:100%;height:100%;object-fit:contain;">` : '♻'}</div>
+      <input type="file" id="set_logo" accept="image/*" style="margin:0;">
+    </div>
+    <button class="btn secondary" ${editorDisabled()} onclick="uploadLogo()">Upload Logo</button>
+    ${currentLogoDataUrl ? `<button class="btn secondary" style="margin-left:8px;border-color:var(--danger);color:var(--danger);" ${editorDisabled()} onclick="removeLogo()">Remove Logo</button>` : ''}
+  </div>
+  <div class="card" style="max-width:480px;margin-top:16px;">
+    <h3>🌍 Carbon Emission Settings</h3>
+    <p style="font-size:12.5px;color:var(--text-dim);margin-top:-8px;">These figures drive the Carbon Credit Bank, water-footprint, and trees-equivalent stats on the Dashboard and Reports. They're estimates — edit them if your school has more accurate local data.</p>
+    <label>Average Plastic Bottle Weight (grams)</label>
+    <input id="set_bottleWeight" type="number" min="1" step="0.5" value="${impactSettings.bottleWeightG}">
+    <label>CO₂ Emissions Prevented per Bottle Recycled (grams)</label>
+    <input id="set_co2PerBottle" type="number" min="0" step="0.5" value="${impactSettings.co2PerBottleG}">
+    <label>Water Saved per kg of Plastic Recycled (liters)</label>
+    <input id="set_waterPerKg" type="number" min="0" step="0.5" value="${impactSettings.waterPerKgL}">
+    <label>CO₂ Absorbed per Tree per Year (kg)</label>
+    <input id="set_co2PerTree" type="number" min="1" step="0.5" value="${impactSettings.co2PerTreeKg}">
+    <label>Market Price of Manure (₹ per kg)</label>
+    <input id="set_manurePrice" type="number" min="0" step="0.5" value="${impactSettings.manurePricePerKgINR}">
+    <label>Average Canteen Wrapper Weight (grams)</label>
+    <input id="set_wrapperWeight" type="number" min="0.5" step="0.5" value="${impactSettings.wrapperWeightG}">
+    <label>Average Tetra Pack / Juice Carton Weight (grams)</label>
+    <input id="set_tetraWeight" type="number" min="1" step="0.5" value="${impactSettings.tetraPackWeightG}">
+    <label>Average Paper/Plastic Cup Weight (grams)</label>
+    <input id="set_cupWeight" type="number" min="0.5" step="0.5" value="${impactSettings.cupWeightG}">
+    <div class="helper" style="margin-bottom:14px;">Example: at these values, 1 kg of plastic collected ≈ ${Math.round(1000/Math.max(1,impactSettings.bottleWeightG))} bottles ≈ ${co2FromPlasticKg(1).toFixed(2)} kg CO₂e ≈ ${impactSettings.waterPerKgL} L water saved · 1 kg of compost ≈ ₹${impactSettings.manurePricePerKgINR} manure cost saved.</div>
+    <button class="btn" ${editorDisabled()} onclick="saveImpactSettings()">Save</button>
+  </div>
+  <div class="card" style="max-width:480px;margin-top:16px;">
+    <h3>${isEditor() ? '🔑' : '👁'} Access Mode</h3>
+    <p style="font-size:12.5px;color:var(--text-dim);margin-top:-8px;">You are currently in <strong>${isEditor() ? 'Editor' : 'Viewer'}</strong> mode.</p>
+    ${isEditor()
+      ? `<button class="btn secondary" onclick="switchToViewer()">👁 Switch to Viewer Mode</button>`
+      : `<button class="btn secondary" onclick="openEditorSwitchModal()">🔑 Switch to Editor Mode</button>`}
+  </div>
+  <div class="card" style="max-width:480px;margin-top:16px;">
+    <h3 style="color:var(--danger);">⚠ Danger Zone</h3>
+    <p style="font-size:12.5px;color:var(--text-dim);">This school database is shared — resetting clears activity for everyone using this app.</p>
+    <button class="btn secondary" style="border-color:var(--danger);color:var(--danger);" ${editorDisabled()} onclick="resetData()">Reset All School Data</button>
+  </div>`;
+}
+function uploadLogo(){
+  if(!requireEditor('upload a logo')) return;
+  const inp = document.getElementById('set_logo');
+  const file = inp.files[0];
+  if(!file){ showToast('⚠ Choose an image file first.'); return; }
+  if(file.size > 900000){ showToast('⚠ Please use an image under ~900KB.'); return; }
+  const reader = new FileReader();
+  reader.onload = async ()=>{
+    currentLogoDataUrl = reader.result;
+    applyLogo(currentLogoDataUrl);
+    try{ await window.storage.set(schoolPath('school-logo'), currentLogoDataUrl, true); }catch(e){}
+    showToast('✅ Logo updated for everyone.');
+    renderMain();
+  };
+  reader.readAsDataURL(file);
+}
+async function removeLogo(){
+  if(!requireEditor('remove the logo')) return;
+  currentLogoDataUrl = null;
+  applyLogo(null);
+  try{ await window.storage.delete(schoolPath('school-logo'), true); }catch(e){}
+  showToast('🗑 Logo removed.');
+  renderMain();
+}
+async function saveImpactSettings(){
+  if(!requireEditor('change these settings')) return;
+  const bw = parseFloat(document.getElementById('set_bottleWeight').value);
+  const co2 = parseFloat(document.getElementById('set_co2PerBottle').value);
+  const water = parseFloat(document.getElementById('set_waterPerKg').value);
+  const tree = parseFloat(document.getElementById('set_co2PerTree').value);
+  const manure = parseFloat(document.getElementById('set_manurePrice').value);
+  const wrapperW = parseFloat(document.getElementById('set_wrapperWeight').value);
+  const tetraW = parseFloat(document.getElementById('set_tetraWeight').value);
+  const cupW = parseFloat(document.getElementById('set_cupWeight').value);
+  if(!bw || bw<=0 || isNaN(co2) || co2<0 || isNaN(water) || water<0 || !tree || tree<=0 || isNaN(manure) || manure<0 || !wrapperW || wrapperW<=0 || !tetraW || tetraW<=0 || !cupW || cupW<=0){ showToast('⚠ Enter valid positive numbers.'); return; }
+  impactSettings = { bottleWeightG: bw, co2PerBottleG: co2, waterPerKgL: water, co2PerTreeKg: tree, manurePricePerKgINR: manure, wrapperWeightG: wrapperW, tetraPackWeightG: tetraW, cupWeightG: cupW };
+  try{ await window.storage.set(schoolPath('impact-settings'), JSON.stringify(impactSettings), true); }catch(e){}
+  showToast('✅ Carbon settings updated for everyone.');
+  renderMain();
+}
+function applyLogo(dataUrl){
+  const tb = document.getElementById('tbLogo');
+  const sp = document.getElementById('splashRing');
+  if(dataUrl){
+    if(tb) tb.innerHTML = `<img src="${dataUrl}">`;
+    if(sp) sp.innerHTML = `<img src="${dataUrl}">`;
+  } else {
+    if(tb) tb.innerHTML = '♻';
+    if(sp) sp.innerHTML = '♻';
+  }
+}
+function resetData(){
+  if(!requireEditor('reset school data')) return;
+  openModal(`
+    <span class="modal-close-x" onclick="closeModal()">✕</span>
+    <h3 style="color:var(--danger);">⚠ Reset All School Data?</h3>
+    <p style="color:var(--text-dim);font-size:13px;">This permanently erases every logged entry, redemption, and delivery record for the entire school — for every user of this app. This cannot be undone.</p>
+    <p style="color:var(--text-dim);font-size:13px;">Are you absolutely sure you want to continue?</p>
+    <div style="display:flex;gap:10px;margin-top:8px;">
+      <button class="btn secondary" style="flex:1;" onclick="closeModal()">Cancel</button>
+      <button class="btn" style="flex:1;background:var(--danger);color:#fff;" onclick="confirmResetData()">Yes, Reset Everything</button>
+    </div>
+  `);
+}
+async function confirmResetData(){
+  closeModal();
+  state = {entries:[], redemptions:[], badgeRedemptions:[], rankSnapshots:{}, deliveries:[], vendors:[], orders:[]};
+  await saveState();
+  showToast('🗑 School data reset.');
+  navigate('dashboard');
+}
+function viewAbout(){
+  const sName = (schoolAccount && schoolAccount.schoolName) ? schoolAccount.schoolName : 'your school';
+  const principalLine = schoolAccount ? `<p><strong>Principal:</strong> ${schoolAccount.principalName||'—'} &nbsp;·&nbsp; <strong>Address:</strong> ${schoolAccount.address||'—'} &nbsp;·&nbsp; <strong>Mobile:</strong> ${schoolAccount.mobile||'—'}</p>` : '';
+  return `
+  <h1 class="page-title">About Zero Waste Initiative</h1>
+  <p class="page-sub">${sName} · A Smart Zero-Waste School Management System</p>
+  <div class="card about-body" style="max-width:720px;">
+    <p>The Zero Waste Initiative helps ${sName} work towards becoming a Zero-Waste Campus. It records waste collection and encourages students to take part in sustainable practices through a reward-based point system, turning everyday activity into a healthy, class-wide competition.</p>
+    ${principalLine}
+    <p>Teachers use it as a single place to monitor waste management, generate reports, follow the leaderboard, review environmental impact, and recognise students for their effort — turning waste management from a routine task into an engaging part of school life.</p>
+    <p>Every submission strengthens the Environmental Impact Panel: plastic diverted from landfill, organic waste converted to compost, and the school's estimated participation and carbon impact — connecting daily student actions to measurable outcomes.</p>
+    <p>A password-protected <strong>Plastic Vault</strong> — covering the Plastic Delivery and Plastic Recycling sections — keeps sensitive financial and recycling-partner records (who plastic was delivered to, how much, and revenue earned) accessible only to authorised teachers.</p>
+    <p><strong>Looking ahead:</strong> the system is built to grow into a full Progressive Web App (PWA) — installable on any phone or desktop, working offline, and loading instantly for every user. On that base, the same sign-up-and-log model can scale to many schools at once, each with its own account, editor access, and data, without any change to how the system works. And because the underlying design is really just a lightweight, reward-driven system for tracking and managing a resource, it can extend well beyond schools — to shops, malls, and other organisations that want a simple way to log activity, encourage good habits, and measure impact.</p>
+  </div>`;
+}
+
+/* ============ MODAL ============ */
+function openModal(inner){
+  document.getElementById('modalRoot').innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)closeModal()"><div class="modal">${inner}</div></div>`;
+}
+function closeModal(){ document.getElementById('modalRoot').innerHTML=''; }
+
+function showBadgeNotification(cls, sec, badge){
+  const el = document.createElement('div');
+  el.className = 'badge-fullscreen';
+  el.innerHTML = `<div class="inner">
+    <div class="icon">${badge.icon}</div>
+    <h2>🎊 Badge Unlocked!</h2>
+    <div class="bname">${badge.name}</div>
+    <p>Class ${cls}-${sec} just earned this badge. It permanently adds a +${(BADGE_MULTIPLIER_STEP*100).toFixed(0)}% points multiplier, and can be used once to unlock a reward.</p>
+    <button class="btn" style="margin-top:18px;">Awesome!</button>
+  </div>`;
+  el.onclick = ()=>{ if(document.body.contains(el)) el.remove(); };
+  document.body.appendChild(el);
+  setTimeout(()=>{ if(document.body.contains(el)) el.remove(); }, 6500);
+}
+
+const INFO_CONTENT = {
+  canteenPlastic: {
+    icon:'🍽', title:'Canteen Plastic Waste',
+    svg:`<svg viewBox="0 0 340 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+      <circle cx="50" cy="65" r="30" fill="var(--bg-panel-2)" stroke="var(--green)" stroke-width="2"/>
+      <text x="50" y="74" text-anchor="middle" font-size="24">🥤</text>
+      <path d="M84 65 H150" stroke="var(--green)" stroke-width="2" marker-end="url(#arrow7)"/>
+      <rect x="155" y="33" width="150" height="64" rx="12" fill="var(--bg-panel-2)" stroke="var(--teal)" stroke-width="2"/>
+      <text x="230" y="58" text-anchor="middle" font-size="12" fill="var(--text)" font-weight="700">BOTTLES + WRAPPERS</text>
+      <text x="230" y="74" text-anchor="middle" font-size="12" fill="var(--text)" font-weight="700">+ TETRA + CUPS</text>
+      <text x="230" y="90" text-anchor="middle" font-size="10.5" fill="var(--text-dim)">counted daily by the canteen</text>
+      <defs><marker id="arrow7" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--green)"/></marker></defs>
+    </svg>`,
+    body:"Every day, the canteen logs how many bottles, wrappers, tetra packs, and disposable cups it sold or used, plus any leftover kitchen waste. Each item is converted to weight using the average-weight settings in Settings (editable there), then added up here. Unlike class activity entries, this figure tracks waste generated by the canteen itself — a separate, honest picture of where plastic is actually coming from on campus, alongside what students are segregating and recycling."
+  },
+  carbon: {
+    icon:'🏦', title:'School Carbon Credit Bank',
+    svg:`<svg viewBox="0 0 340 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+      <circle cx="55" cy="65" r="34" fill="var(--bg-panel-2)" stroke="var(--green)" stroke-width="2"/>
+      <text x="55" y="74" text-anchor="middle" font-size="26">♻</text>
+      <path d="M95 65 H175" stroke="var(--green)" stroke-width="2" marker-end="url(#arrow1)"/>
+      <rect x="180" y="33" width="120" height="64" rx="12" fill="var(--bg-panel-2)" stroke="var(--gold)" stroke-width="2"/>
+      <text x="240" y="60" text-anchor="middle" font-size="13" fill="var(--text)" font-weight="700">1 ECO CREDIT</text>
+      <text x="240" y="80" text-anchor="middle" font-size="10.5" fill="var(--text-dim)">= 1 kg CO₂e avoided</text>
+      <defs><marker id="arrow1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--green)"/></marker></defs>
+    </svg>`,
+    body:"Every kilogram of plastic diverted from landfill and recycled avoids the CO₂ that would have been released manufacturing new plastic. We turn that into a simple in-school currency: 1 kg of CO₂e avoided = 1 Eco Credit. The conversion uses two editable numbers from Settings — average bottle weight and CO₂ saved per bottle — so the Bank reflects figures your school trusts. These aren't real tradable carbon credits (that needs third-party verification), but they work the same way conceptually, making a great starting point for teaching how real carbon markets function."
+  },
+  organic: {
+    icon:'🌱', title:'How Organic Waste Becomes Compost',
+    svg:`<svg viewBox="0 0 340 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+      <circle cx="45" cy="65" r="30" fill="var(--bg-panel-2)" stroke="var(--teal)" stroke-width="2"/>
+      <text x="45" y="73" text-anchor="middle" font-size="22">🍂</text>
+      <path d="M80 65 H140" stroke="var(--teal)" stroke-width="2" marker-end="url(#arrow2)"/>
+      <circle cx="175" cy="65" r="30" fill="var(--bg-panel-2)" stroke="var(--green)" stroke-width="2"/>
+      <text x="175" y="73" text-anchor="middle" font-size="22">🪱</text>
+      <path d="M210 65 H270" stroke="var(--green)" stroke-width="2" marker-end="url(#arrow2)"/>
+      <circle cx="300" cy="65" r="30" fill="var(--bg-panel-2)" stroke="var(--gold)" stroke-width="2"/>
+      <text x="300" y="73" text-anchor="middle" font-size="22">🌱</text>
+      <defs><marker id="arrow2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--teal)"/></marker></defs>
+    </svg>`,
+    body:"Organic waste — peels, leftover food, garden trimmings — is collected separately from plastic and placed into a compost pit, bin, or vermicomposting unit (using earthworms). Left over several weeks, microorganisms and worms break it down naturally into nutrient-rich compost, which enriches the school garden soil instead of rotting in a landfill, where it would otherwise release methane, a potent greenhouse gas."
+  },
+  recycling: {
+    icon:'🧱', title:'How Plastic Becomes an Eco-Brick',
+    svg:`<svg viewBox="0 0 340 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+      <circle cx="38" cy="65" r="28" fill="var(--bg-panel-2)" stroke="var(--green)" stroke-width="2"/>
+      <text x="38" y="73" text-anchor="middle" font-size="20">🧴</text>
+      <path d="M70 65 H108" stroke="var(--green)" stroke-width="2" marker-end="url(#arrow3)"/>
+      <circle cx="138" cy="65" r="28" fill="var(--bg-panel-2)" stroke="var(--teal)" stroke-width="2"/>
+      <text x="138" y="70" text-anchor="middle" font-size="13">✂️+🏗️</text>
+      <path d="M170 65 H208" stroke="var(--teal)" stroke-width="2" marker-end="url(#arrow3)"/>
+      <rect x="213" y="45" width="55" height="40" rx="6" fill="var(--bg-panel-2)" stroke="var(--gold)" stroke-width="2"/>
+      <text x="240" y="70" text-anchor="middle" font-size="18">🧱</text>
+      <path d="M273 65 H303" stroke="var(--gold)" stroke-width="2" marker-end="url(#arrow3)"/>
+      <text x="318" y="70" text-anchor="middle" font-size="18">🛤️</text>
+      <defs><marker id="arrow3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--gold)"/></marker></defs>
+    </svg>`,
+    body:"Collected plastic is cleaned and shredded into small fragments. These flakes are then mixed thoroughly with cement — sometimes reinforced with fiber for extra strength — and packed into a mould. Once cured, the mixture hardens into a durable eco-brick. These bricks are strong enough to build platforms, footpaths, and pavement blocks around the school, giving discarded plastic a long, practical second life instead of ending up in a landfill or water body."
+  },
+  water: {
+    icon:'💧', title:'Water Footprint Saved',
+    svg:`<svg viewBox="0 0 340 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+      <circle cx="60" cy="65" r="32" fill="var(--bg-panel-2)" stroke="var(--teal)" stroke-width="2"/>
+      <text x="60" y="74" text-anchor="middle" font-size="26">🧴</text>
+      <path d="M100 65 H180" stroke="var(--teal)" stroke-width="2" marker-end="url(#arrow4)"/>
+      <text x="140" y="52" text-anchor="middle" font-size="10.5" fill="var(--text-dim)">recycled, not remade</text>
+      <circle cx="220" cy="65" r="32" fill="var(--bg-panel-2)" stroke="var(--green)" stroke-width="2"/>
+      <text x="220" y="74" text-anchor="middle" font-size="26">💧</text>
+      <text x="290" y="70" text-anchor="middle" font-size="11" fill="var(--text-dim)">water saved</text>
+      <defs><marker id="arrow4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--teal)"/></marker></defs>
+    </svg>`,
+    body:"Manufacturing new plastic — from extracting raw petroleum to moulding fresh bottles — uses a significant amount of water. When plastic is recycled instead of replaced with newly manufactured plastic, that water use is avoided. This card estimates liters saved using an editable per-kilogram figure in Settings, then subtracts the actual water logged as used while mixing eco-bricks (cement + water), so the figure shown is a net saving, not a gross one."
+  },
+  delivery: {
+    icon:'🚚', title:'Plastic Delivered to Recyclers',
+    svg:`<svg viewBox="0 0 340 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+      <rect x="20" y="45" width="70" height="45" rx="8" fill="var(--bg-panel-2)" stroke="var(--green)" stroke-width="2"/>
+      <text x="55" y="73" text-anchor="middle" font-size="22">🧴</text>
+      <path d="M100 67 H175" stroke="var(--green)" stroke-width="2" marker-end="url(#arrow5)"/>
+      <text x="137" y="55" text-anchor="middle" font-size="10.5" fill="var(--text-dim)">handed over</text>
+      <rect x="180" y="40" width="90" height="54" rx="10" fill="var(--bg-panel-2)" stroke="var(--gold)" stroke-width="2"/>
+      <text x="225" y="60" text-anchor="middle" font-size="12" fill="var(--text)" font-weight="700">RECYCLER</text>
+      <text x="225" y="78" text-anchor="middle" font-size="18">🏭</text>
+      <path d="M275 67 H305" stroke="var(--gold)" stroke-width="2" marker-end="url(#arrow5)"/>
+      <text x="318" y="72" text-anchor="middle" font-size="18">₹</text>
+      <defs><marker id="arrow5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--gold)"/></marker></defs>
+    </svg>`,
+    body:"This figure totals every logged handover of collected plastic to an authorised recycling company — recorded in the password-protected Plastic Delivery section along with who received it, what kind of plastic it was, and how much the school earned. It's separate from plastic processed on-campus into eco-bricks or other reuse projects, which is tracked in the Plastic Recycling vault."
+  },
+  manure: {
+    icon:'🌾', title:'Manure Cost Saved',
+    svg:`<svg viewBox="0 0 340 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+      <circle cx="55" cy="65" r="32" fill="var(--bg-panel-2)" stroke="var(--teal)" stroke-width="2"/>
+      <text x="55" y="74" text-anchor="middle" font-size="24">🌱</text>
+      <path d="M95 65 H175" stroke="var(--teal)" stroke-width="2" marker-end="url(#arrow6)"/>
+      <rect x="180" y="35" width="120" height="60" rx="12" fill="var(--bg-panel-2)" stroke="var(--gold)" stroke-width="2"/>
+      <text x="240" y="60" text-anchor="middle" font-size="12" fill="var(--text)" font-weight="700">COMPOST = MANURE</text>
+      <text x="240" y="80" text-anchor="middle" font-size="10.5" fill="var(--text-dim)">not purchased</text>
+      <defs><marker id="arrow6" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--teal)"/></marker></defs>
+    </svg>`,
+    body:"Every kilogram of organic waste composted on campus is a kilogram of manure the school doesn't have to buy for its gardens. This estimate multiplies total organic waste composted by an editable market price per kilogram of manure, set in Settings, giving a running total of money saved rather than spent on fertiliser."
+  }
+};
+function openInfoModal(key){
+  const c = INFO_CONTENT[key];
+  if(!c) return;
+  openModal(`
+    <span class="modal-close-x" onclick="closeModal()">✕</span>
+    <h3>${c.icon} ${c.title}</h3>
+    <div style="margin:12px 0;">${c.svg}</div>
+    <p style="font-size:13px;color:var(--text-dim);line-height:1.6;">${c.body}</p>
+  `);
+}
+
+/* ============ PRESENCE ============ */
+let presenceInterval = null;
+const PRESENCE_TTL_MS = 45000;
+async function heartbeat(){
+  try{
+    await window.storage.set(schoolPath('presence:'+sessionId), JSON.stringify({name:teacherName, ts:Date.now()}), true);
+  }catch(e){}
+  await refreshPresenceChip();
+}
+async function refreshPresenceChip(){
+  const list = await getActiveSessions();
+  const chip = document.getElementById('tbPresence');
+  if(chip) chip.textContent = `👥 ${list.length} online`;
+}
+async function getActiveSessions(){
+  let active = [];
+  try{
+    const listing = await window.storage.list(schoolPath('presence:'), true);
+    const keys = (listing && listing.keys) || [];
+    const now = Date.now();
+    for(const k of keys){
+      try{
+        const r = await window.storage.get(k, true);
+        if(r && r.value){
+          const v = JSON.parse(r.value);
+          if(now - v.ts < PRESENCE_TTL_MS) active.push({sessionId:k.replace('presence:',''), name:v.name, ts:v.ts});
+        }
+      }catch(e){}
+    }
+  }catch(e){}
+  active.sort((a,b)=>b.ts-a.ts);
+  return active;
+}
+function startPresence(){
+  heartbeat();
+  if(presenceInterval) clearInterval(presenceInterval);
+  presenceInterval = setInterval(heartbeat, 15000);
+}
+async function openPresenceModal(){
+  const list = await getActiveSessions();
+  const rows = list.map(s=>{
+    const secs = Math.round((Date.now()-s.ts)/1000);
+    const you = s.sessionId===sessionId ? ' (you)' : '';
+    const label = secs<20 ? 'just now' : Math.round(secs/60)+'m ago';
+    return `<div class="activity-item"><span>🟢 ${s.name}${you}</span><span style="color:var(--text-faint);font-size:11px;">${label}</span></div>`;
+  }).join('');
+  openModal(`
+    <span class="modal-close-x" onclick="closeModal()">✕</span>
+    <h3>👥 Currently Online</h3>
+    <p style="font-size:12px;color:var(--text-dim);margin-top:-8px;">Anyone with this app open in the last 45 seconds.</p>
+    ${rows || '<div class="empty-state">Just you, right now.</div>'}
+  `);
+}
+
+/* ============ UTIL ============ */
+function todayISO(){ const d=new Date(); return d.toISOString().slice(0,10); }
+function nowHM(){ const d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+function updateClock(){
+  const d = new Date();
+  document.getElementById('tbDate').textContent = d.toLocaleDateString(undefined,{day:'2-digit',month:'short',year:'numeric'});
+  document.getElementById('tbTime').textContent = d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});
+}
+async function doLogout(){
+  appMode = null;
+  if(presenceInterval){ clearInterval(presenceInterval); presenceInterval=null; }
+  try{ await window.storage.delete(schoolPath('presence:'+sessionId), true); }catch(e){}
+  document.getElementById('app').classList.remove('show');
+  document.getElementById('splash').classList.remove('hide');
+  runSplash(true);
+}
+
+/* ============ SPLASH SEQUENCE ============ */
+function runSplash(skipDelay){
+  pickEcoBackground();
+  paintEcoFact('splashQuote');
+  const messages = ['Initializing User Interface...','Loading Environmental Database...','Connecting Excel Workbook...','Preparing Dashboard...','Loading Sustainability Reports...','Ready!'];
+  const bar = document.getElementById('splashBar');
+  const status = document.getElementById('splashStatus');
+  let i = 0;
+  bar.style.width = '0%';
+  const totalTime = skipDelay ? 900 : 2600;
+  const step = totalTime / messages.length;
+  const interval = setInterval(()=>{
+    i++;
+    bar.style.width = Math.min(100, (i/messages.length)*100) + '%';
+    status.textContent = messages[Math.min(i,messages.length-1)];
+    if(i>=messages.length){
+      clearInterval(interval);
+      setTimeout(async ()=>{
+        await loadState();
+        await ensureRankSnapshot();
+        document.getElementById('splash').classList.add('hide');
+        document.getElementById('gate_pw_input').value='';
+        document.getElementById('gatePwWrap').classList.remove('show');
+        if(!schoolLoggedIn){
+          renderAuthGate();
+        } else {
+          document.getElementById('accessGate').classList.add('show');
+          paintEcoFact('gateEcoFact');
+        }
+      }, 300);
+    }
+  }, step);
+}
+
+/* ============ INIT ============ */
+updateClock();
+setInterval(updateClock, 30000);
+runSplash(false);
+
+/* ============ PWA: SERVICE WORKER + INSTALL + ONLINE STATUS ============ */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('service-worker.js').catch(err=>console.warn('SW registration failed', err));
+  });
+}
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e)=>{
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = document.getElementById('pwaInstallBtn');
+  if(btn) btn.style.display = 'inline-flex';
+});
+function triggerPwaInstall(){
+  if(!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  deferredInstallPrompt.userChoice.finally(()=>{
+    deferredInstallPrompt = null;
+    const btn = document.getElementById('pwaInstallBtn');
+    if(btn) btn.style.display = 'none';
+  });
+}
+function updateOnlineStatus(){
+  const chip = document.getElementById('pwaOnlineChip');
+  if(!chip) return;
+  if(navigator.onLine){ chip.textContent = '🟢 Online'; chip.className = 'pwa-status online'; }
+  else { chip.textContent = '⚪ Offline'; chip.className = 'pwa-status offline'; }
+}
+window.addEventListener('online', updateOnlineStatus);
+window.addEventListener('offline', updateOnlineStatus);
+document.addEventListener('DOMContentLoaded', updateOnlineStatus);
+</script>
+</body>
+</html>
