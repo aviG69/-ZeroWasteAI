@@ -1,0 +1,2006 @@
+{
+  "generated_at": "2026-12-17T11:33:25.003215",
+  "summary": {
+    "total": 108,
+    "by_type": {
+      "spike": 28,
+      "pattern_break": 25,
+      "out_of_hours": 50,
+      "unusual_combo": 5
+    },
+    "by_severity": {
+      "high": 43,
+      "medium": 10,
+      "low": 55
+    },
+    "affected_entries": 50,
+    "high_priority": 43
+  },
+  "anomalies": [
+    {
+      "entry_id": "e1002",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual organic kg",
+      "description": "organic_kg = 99.20 is 11.7\u03c3 from mean (4.56)",
+      "affected_fields": [
+        "organic_kg"
+      ],
+      "expected_range": [
+        -19.790207723395156,
+        28.912207723395156
+      ],
+      "actual_value": 99.2,
+      "confidence": 0.9,
+      "suggested_action": "Verify organic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.962515"
+    },
+    {
+      "entry_id": "e1003",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual organic kg",
+      "description": "organic_kg = 54.90 is 6.2\u03c3 from mean (4.56)",
+      "affected_fields": [
+        "organic_kg"
+      ],
+      "expected_range": [
+        -19.790207723395156,
+        28.912207723395156
+      ],
+      "actual_value": 54.9,
+      "confidence": 0.9,
+      "suggested_action": "Verify organic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.962692"
+    },
+    {
+      "entry_id": "e1004",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual plastic kg",
+      "description": "plastic_kg = 47.30 is 5.6\u03c3 from mean (3.69)",
+      "affected_fields": [
+        "plastic_kg"
+      ],
+      "expected_range": [
+        -19.50365630752794,
+        26.886656307527936
+      ],
+      "actual_value": 47.3,
+      "confidence": 0.9,
+      "suggested_action": "Verify plastic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.962782"
+    },
+    {
+      "entry_id": "e1006",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual organic kg",
+      "description": "organic_kg = 67.80 is 7.8\u03c3 from mean (4.56)",
+      "affected_fields": [
+        "organic_kg"
+      ],
+      "expected_range": [
+        -19.790207723395156,
+        28.912207723395156
+      ],
+      "actual_value": 67.8,
+      "confidence": 0.9,
+      "suggested_action": "Verify organic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.962922"
+    },
+    {
+      "entry_id": "e1007",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual plastic kg",
+      "description": "plastic_kg = 85.60 is 10.6\u03c3 from mean (3.69)",
+      "affected_fields": [
+        "plastic_kg"
+      ],
+      "expected_range": [
+        -19.50365630752794,
+        26.886656307527936
+      ],
+      "actual_value": 85.6,
+      "confidence": 0.9,
+      "suggested_action": "Verify plastic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.962997"
+    },
+    {
+      "entry_id": "e1008",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual organic kg",
+      "description": "organic_kg = 83.40 is 9.7\u03c3 from mean (4.56)",
+      "affected_fields": [
+        "organic_kg"
+      ],
+      "expected_range": [
+        -19.790207723395156,
+        28.912207723395156
+      ],
+      "actual_value": 83.4,
+      "confidence": 0.9,
+      "suggested_action": "Verify organic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.963097"
+    },
+    {
+      "entry_id": "e1010",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual plastic kg",
+      "description": "plastic_kg = 52.60 is 6.3\u03c3 from mean (3.69)",
+      "affected_fields": [
+        "plastic_kg"
+      ],
+      "expected_range": [
+        -19.50365630752794,
+        26.886656307527936
+      ],
+      "actual_value": 52.6,
+      "confidence": 0.9,
+      "suggested_action": "Verify plastic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.963236"
+    },
+    {
+      "entry_id": "e1011",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual plastic kg",
+      "description": "plastic_kg = 65.00 is 7.9\u03c3 from mean (3.69)",
+      "affected_fields": [
+        "plastic_kg"
+      ],
+      "expected_range": [
+        -19.50365630752794,
+        26.886656307527936
+      ],
+      "actual_value": 65.0,
+      "confidence": 0.9,
+      "suggested_action": "Verify plastic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.963308"
+    },
+    {
+      "entry_id": "e1012",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual plastic kg",
+      "description": "plastic_kg = 54.30 is 6.5\u03c3 from mean (3.69)",
+      "affected_fields": [
+        "plastic_kg"
+      ],
+      "expected_range": [
+        -19.50365630752794,
+        26.886656307527936
+      ],
+      "actual_value": 54.3,
+      "confidence": 0.9,
+      "suggested_action": "Verify plastic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.963381"
+    },
+    {
+      "entry_id": "e1013",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual organic kg",
+      "description": "organic_kg = 63.50 is 7.3\u03c3 from mean (4.56)",
+      "affected_fields": [
+        "organic_kg"
+      ],
+      "expected_range": [
+        -19.790207723395156,
+        28.912207723395156
+      ],
+      "actual_value": 63.5,
+      "confidence": 0.9,
+      "suggested_action": "Verify organic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.963453"
+    },
+    {
+      "entry_id": "e1015",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual organic kg",
+      "description": "organic_kg = 95.40 is 11.2\u03c3 from mean (4.56)",
+      "affected_fields": [
+        "organic_kg"
+      ],
+      "expected_range": [
+        -19.790207723395156,
+        28.912207723395156
+      ],
+      "actual_value": 95.4,
+      "confidence": 0.9,
+      "suggested_action": "Verify organic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.963598"
+    },
+    {
+      "entry_id": "e1024",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual metal kg",
+      "description": "metal_kg = 3.90 is 5.9\u03c3 from mean (0.30)",
+      "affected_fields": [
+        "metal_kg"
+      ],
+      "expected_range": [
+        -1.5169853044179447,
+        2.1209853044179448
+      ],
+      "actual_value": 3.9,
+      "confidence": 0.9,
+      "suggested_action": "Verify metal_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.964155"
+    },
+    {
+      "entry_id": "e1026",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual organic kg",
+      "description": "organic_kg = 85.10 is 9.9\u03c3 from mean (4.56)",
+      "affected_fields": [
+        "organic_kg"
+      ],
+      "expected_range": [
+        -19.790207723395156,
+        28.912207723395156
+      ],
+      "actual_value": 85.1,
+      "confidence": 0.9,
+      "suggested_action": "Verify organic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.964264"
+    },
+    {
+      "entry_id": "e1030",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual organic kg",
+      "description": "organic_kg = 69.90 is 8.0\u03c3 from mean (4.56)",
+      "affected_fields": [
+        "organic_kg"
+      ],
+      "expected_range": [
+        -19.790207723395156,
+        28.912207723395156
+      ],
+      "actual_value": 69.9,
+      "confidence": 0.9,
+      "suggested_action": "Verify organic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.964506"
+    },
+    {
+      "entry_id": "e1031",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual plastic kg",
+      "description": "plastic_kg = 62.50 is 7.6\u03c3 from mean (3.69)",
+      "affected_fields": [
+        "plastic_kg"
+      ],
+      "expected_range": [
+        -19.50365630752794,
+        26.886656307527936
+      ],
+      "actual_value": 62.5,
+      "confidence": 0.9,
+      "suggested_action": "Verify plastic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.964610"
+    },
+    {
+      "entry_id": "e1032",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual plastic kg",
+      "description": "plastic_kg = 56.80 is 6.9\u03c3 from mean (3.69)",
+      "affected_fields": [
+        "plastic_kg"
+      ],
+      "expected_range": [
+        -19.50365630752794,
+        26.886656307527936
+      ],
+      "actual_value": 56.8,
+      "confidence": 0.9,
+      "suggested_action": "Verify plastic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.964696"
+    },
+    {
+      "entry_id": "e1033",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual plastic kg",
+      "description": "plastic_kg = 73.70 is 9.1\u03c3 from mean (3.69)",
+      "affected_fields": [
+        "plastic_kg"
+      ],
+      "expected_range": [
+        -19.50365630752794,
+        26.886656307527936
+      ],
+      "actual_value": 73.7,
+      "confidence": 0.9,
+      "suggested_action": "Verify plastic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.964781"
+    },
+    {
+      "entry_id": "e1035",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual plastic kg",
+      "description": "plastic_kg = 72.40 is 8.9\u03c3 from mean (3.69)",
+      "affected_fields": [
+        "plastic_kg"
+      ],
+      "expected_range": [
+        -19.50365630752794,
+        26.886656307527936
+      ],
+      "actual_value": 72.4,
+      "confidence": 0.9,
+      "suggested_action": "Verify plastic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.964921"
+    },
+    {
+      "entry_id": "e1040",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual plastic kg",
+      "description": "plastic_kg = 97.50 is 12.1\u03c3 from mean (3.69)",
+      "affected_fields": [
+        "plastic_kg"
+      ],
+      "expected_range": [
+        -19.50365630752794,
+        26.886656307527936
+      ],
+      "actual_value": 97.5,
+      "confidence": 0.9,
+      "suggested_action": "Verify plastic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.965204"
+    },
+    {
+      "entry_id": "e1043",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual organic kg",
+      "description": "organic_kg = 54.20 is 6.1\u03c3 from mean (4.56)",
+      "affected_fields": [
+        "organic_kg"
+      ],
+      "expected_range": [
+        -19.790207723395156,
+        28.912207723395156
+      ],
+      "actual_value": 54.2,
+      "confidence": 0.9,
+      "suggested_action": "Verify organic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.965388"
+    },
+    {
+      "entry_id": "e1046",
+      "anomaly_type": "spike",
+      "severity": "high",
+      "title": "Unusual plastic kg",
+      "description": "plastic_kg = 90.10 is 11.2\u03c3 from mean (3.69)",
+      "affected_fields": [
+        "plastic_kg"
+      ],
+      "expected_range": [
+        -19.50365630752794,
+        26.886656307527936
+      ],
+      "actual_value": 90.1,
+      "confidence": 0.9,
+      "suggested_action": "Verify plastic_kg measurement and re-enter if incorrect",
+      "timestamp": "2026-12-17T11:33:24.965570"
+    },
+    {
+      "entry_id": "e1002",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.129, LOF score: -2.914)",
+      "affected_fields": [
+        "organic_kg",
+        "total_kg",
+        "points"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.997457"
+    },
+    {
+      "entry_id": "e1003",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.113, LOF score: -0.991)",
+      "affected_fields": [
+        "organic_kg",
+        "total_kg",
+        "points"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.997505"
+    },
+    {
+      "entry_id": "e1004",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.049, LOF score: -0.699)",
+      "affected_fields": [
+        "plastic_kg",
+        "total_kg"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.997539"
+    },
+    {
+      "entry_id": "e1006",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.119, LOF score: -1.483)",
+      "affected_fields": [
+        "organic_kg",
+        "total_kg",
+        "points"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.997586"
+    },
+    {
+      "entry_id": "e1007",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.153, LOF score: -2.014)",
+      "affected_fields": [
+        "plastic_kg",
+        "total_kg",
+        "points"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.997616"
+    },
+    {
+      "entry_id": "e1008",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.140, LOF score: -2.138)",
+      "affected_fields": [
+        "organic_kg",
+        "total_kg",
+        "points"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.997647"
+    },
+    {
+      "entry_id": "e1010",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.053, LOF score: -0.767)",
+      "affected_fields": [
+        "plastic_kg",
+        "total_kg"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.997704"
+    },
+    {
+      "entry_id": "e1011",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.142, LOF score: -2.754)",
+      "affected_fields": [
+        "plastic_kg",
+        "total_kg",
+        "points"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.997731"
+    },
+    {
+      "entry_id": "e1012",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.058, LOF score: -0.834)",
+      "affected_fields": [
+        "plastic_kg",
+        "total_kg"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.997758"
+    },
+    {
+      "entry_id": "e1013",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.128, LOF score: -1.322)",
+      "affected_fields": [
+        "organic_kg",
+        "total_kg",
+        "points"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.997785"
+    },
+    {
+      "entry_id": "e1015",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.123, LOF score: -2.715)",
+      "affected_fields": [
+        "organic_kg",
+        "total_kg",
+        "points"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.997831"
+    },
+    {
+      "entry_id": "e1018",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.073, LOF score: -0.157)",
+      "affected_fields": [],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.997903"
+    },
+    {
+      "entry_id": "e1024",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.061, LOF score: -0.135)",
+      "affected_fields": [
+        "metal_kg"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.998066"
+    },
+    {
+      "entry_id": "e1026",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.132, LOF score: -2.406)",
+      "affected_fields": [
+        "organic_kg",
+        "total_kg",
+        "points"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.998115"
+    },
+    {
+      "entry_id": "e1030",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.133, LOF score: -1.603)",
+      "affected_fields": [
+        "organic_kg",
+        "total_kg",
+        "points"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.998214"
+    },
+    {
+      "entry_id": "e1031",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.123, LOF score: -1.212)",
+      "affected_fields": [
+        "plastic_kg",
+        "total_kg",
+        "points"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.998263"
+    },
+    {
+      "entry_id": "e1032",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.113, LOF score: -2.248)",
+      "affected_fields": [
+        "plastic_kg",
+        "total_kg",
+        "points"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.998311"
+    },
+    {
+      "entry_id": "e1033",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.180, LOF score: -7.442)",
+      "affected_fields": [
+        "plastic_kg",
+        "total_kg",
+        "points"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.998352"
+    },
+    {
+      "entry_id": "e1035",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.113, LOF score: -1.435)",
+      "affected_fields": [
+        "plastic_kg",
+        "total_kg",
+        "points"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.998412"
+    },
+    {
+      "entry_id": "e1040",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.137, LOF score: -2.572)",
+      "affected_fields": [
+        "plastic_kg",
+        "total_kg",
+        "points"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.998555"
+    },
+    {
+      "entry_id": "e1043",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.093, LOF score: -0.917)",
+      "affected_fields": [
+        "organic_kg",
+        "total_kg",
+        "points"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.998634"
+    },
+    {
+      "entry_id": "e1046",
+      "anomaly_type": "pattern_break",
+      "severity": "high",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.143, LOF score: -2.419)",
+      "affected_fields": [
+        "plastic_kg",
+        "total_kg",
+        "points"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.9,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.998710"
+    },
+    {
+      "entry_id": "e1005",
+      "anomaly_type": "spike",
+      "severity": "medium",
+      "title": "Organic Kg outside typical range",
+      "description": "Value 20.40 outside IQR range [-8.93, 14.88]",
+      "affected_fields": [
+        "organic_kg"
+      ],
+      "expected_range": [
+        -8.925,
+        14.875
+      ],
+      "actual_value": 20.4,
+      "confidence": 0.7,
+      "suggested_action": "Confirm quantity with weighing scale",
+      "timestamp": "2026-12-17T11:33:24.962862"
+    },
+    {
+      "entry_id": "e1009",
+      "anomaly_type": "spike",
+      "severity": "medium",
+      "title": "Metal Kg outside typical range",
+      "description": "Value 2.00 outside IQR range [-0.45, 0.75]",
+      "affected_fields": [
+        "metal_kg"
+      ],
+      "expected_range": [
+        -0.44999999999999996,
+        0.75
+      ],
+      "actual_value": 2.0,
+      "confidence": 0.7,
+      "suggested_action": "Confirm quantity with weighing scale",
+      "timestamp": "2026-12-17T11:33:24.963188"
+    },
+    {
+      "entry_id": "e1018",
+      "anomaly_type": "spike",
+      "severity": "medium",
+      "title": "Metal Kg outside typical range",
+      "description": "Value 1.30 outside IQR range [-0.45, 0.75]",
+      "affected_fields": [
+        "metal_kg"
+      ],
+      "expected_range": [
+        -0.44999999999999996,
+        0.75
+      ],
+      "actual_value": 1.3,
+      "confidence": 0.7,
+      "suggested_action": "Confirm quantity with weighing scale",
+      "timestamp": "2026-12-17T11:33:24.963812"
+    },
+    {
+      "entry_id": "e1020",
+      "anomaly_type": "spike",
+      "severity": "medium",
+      "title": "Plastic Kg outside typical range",
+      "description": "Value 13.70 outside IQR range [-6.97, 11.62]",
+      "affected_fields": [
+        "plastic_kg"
+      ],
+      "expected_range": [
+        -6.975,
+        11.625
+      ],
+      "actual_value": 13.7,
+      "confidence": 0.7,
+      "suggested_action": "Confirm quantity with weighing scale",
+      "timestamp": "2026-12-17T11:33:24.963917"
+    },
+    {
+      "entry_id": "e1023",
+      "anomaly_type": "spike",
+      "severity": "medium",
+      "title": "Metal Kg outside typical range",
+      "description": "Value 1.00 outside IQR range [-0.45, 0.75]",
+      "affected_fields": [
+        "metal_kg"
+      ],
+      "expected_range": [
+        -0.44999999999999996,
+        0.75
+      ],
+      "actual_value": 1.0,
+      "confidence": 0.7,
+      "suggested_action": "Confirm quantity with weighing scale",
+      "timestamp": "2026-12-17T11:33:24.964101"
+    },
+    {
+      "entry_id": "e1036",
+      "anomaly_type": "spike",
+      "severity": "medium",
+      "title": "Metal Kg outside typical range",
+      "description": "Value 1.10 outside IQR range [-0.45, 0.75]",
+      "affected_fields": [
+        "metal_kg"
+      ],
+      "expected_range": [
+        -0.44999999999999996,
+        0.75
+      ],
+      "actual_value": 1.1,
+      "confidence": 0.7,
+      "suggested_action": "Confirm quantity with weighing scale",
+      "timestamp": "2026-12-17T11:33:24.965014"
+    },
+    {
+      "entry_id": "e1048",
+      "anomaly_type": "spike",
+      "severity": "medium",
+      "title": "Plastic Kg outside typical range",
+      "description": "Value 15.00 outside IQR range [-6.97, 11.62]",
+      "affected_fields": [
+        "plastic_kg"
+      ],
+      "expected_range": [
+        -6.975,
+        11.625
+      ],
+      "actual_value": 15.0,
+      "confidence": 0.7,
+      "suggested_action": "Confirm quantity with weighing scale",
+      "timestamp": "2026-12-17T11:33:24.965709"
+    },
+    {
+      "entry_id": "e1009",
+      "anomaly_type": "pattern_break",
+      "severity": "medium",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: 0.031, LOF score: -0.038)",
+      "affected_fields": [
+        "metal_kg"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.7,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.997676"
+    },
+    {
+      "entry_id": "e1036",
+      "anomaly_type": "pattern_break",
+      "severity": "medium",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.004, LOF score: 0.041)",
+      "affected_fields": [],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.7,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.998452"
+    },
+    {
+      "entry_id": "e1048",
+      "anomaly_type": "pattern_break",
+      "severity": "medium",
+      "title": "Multivariate pattern anomaly detected",
+      "description": "Entry deviates from normal patterns (IF score: -0.007, LOF score: 0.153)",
+      "affected_fields": [],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.7,
+      "suggested_action": "Review all fields - this entry doesn't match typical patterns",
+      "timestamp": "2026-12-17T11:33:24.998770"
+    },
+    {
+      "entry_id": "e1000",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 23:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 23.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999104"
+    },
+    {
+      "entry_id": "e1001",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 23:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 23.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999164"
+    },
+    {
+      "entry_id": "e1002",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 23:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 23.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999194"
+    },
+    {
+      "entry_id": "e1003",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 19:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 19.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999218"
+    },
+    {
+      "entry_id": "e1004",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 20:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 20.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999241"
+    },
+    {
+      "entry_id": "e1005",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 1:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 1.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999269"
+    },
+    {
+      "entry_id": "e1006",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 23:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 23.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999291"
+    },
+    {
+      "entry_id": "e1007",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 1:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 1.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999325"
+    },
+    {
+      "entry_id": "e1008",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 1:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 1.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999361"
+    },
+    {
+      "entry_id": "e1009",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 21:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 21.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999388"
+    },
+    {
+      "entry_id": "e1010",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 2:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 2.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999418"
+    },
+    {
+      "entry_id": "e1011",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 22:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 22.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999442"
+    },
+    {
+      "entry_id": "e1012",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 2:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 2.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999466"
+    },
+    {
+      "entry_id": "e1013",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 20:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 20.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999494"
+    },
+    {
+      "entry_id": "e1014",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 21:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 21.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999516"
+    },
+    {
+      "entry_id": "e1015",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 0:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 0.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999545"
+    },
+    {
+      "entry_id": "e1016",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 21:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 21.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999567"
+    },
+    {
+      "entry_id": "e1017",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 23:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 23.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999590"
+    },
+    {
+      "entry_id": "e1018",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 1:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 1.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999614"
+    },
+    {
+      "entry_id": "e1019",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 0:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 0.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999641"
+    },
+    {
+      "entry_id": "e1020",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 22:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 22.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999664"
+    },
+    {
+      "entry_id": "e1021",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 0:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 0.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999685"
+    },
+    {
+      "entry_id": "e1022",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 23:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 23.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999706"
+    },
+    {
+      "entry_id": "e1023",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 23:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 23.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999733"
+    },
+    {
+      "entry_id": "e1024",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 0:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 0.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999764"
+    },
+    {
+      "entry_id": "e1025",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 22:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 22.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999791"
+    },
+    {
+      "entry_id": "e1026",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 19:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 19.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999828"
+    },
+    {
+      "entry_id": "e1027",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 23:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 23.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999859"
+    },
+    {
+      "entry_id": "e1028",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 1:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 1.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999886"
+    },
+    {
+      "entry_id": "e1029",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 0:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 0.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999908"
+    },
+    {
+      "entry_id": "e1030",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 21:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 21.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999939"
+    },
+    {
+      "entry_id": "e1031",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 21:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 21.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999962"
+    },
+    {
+      "entry_id": "e1032",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 1:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 1.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:24.999995"
+    },
+    {
+      "entry_id": "e1033",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 20:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 20.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:25.000021"
+    },
+    {
+      "entry_id": "e1034",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 20:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 20.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:25.000043"
+    },
+    {
+      "entry_id": "e1035",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 20:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 20.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:25.000078"
+    },
+    {
+      "entry_id": "e1036",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 2:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 2.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:25.000105"
+    },
+    {
+      "entry_id": "e1037",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 22:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 22.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:25.000130"
+    },
+    {
+      "entry_id": "e1038",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 22:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 22.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:25.000156"
+    },
+    {
+      "entry_id": "e1039",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 0:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 0.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:25.000184"
+    },
+    {
+      "entry_id": "e1040",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 22:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 22.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:25.000211"
+    },
+    {
+      "entry_id": "e1041",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 20:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 20.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:25.000236"
+    },
+    {
+      "entry_id": "e1042",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 21:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 21.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:25.000258"
+    },
+    {
+      "entry_id": "e1043",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 0:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 0.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:25.000280"
+    },
+    {
+      "entry_id": "e1044",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 20:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 20.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:25.000307"
+    },
+    {
+      "entry_id": "e1045",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 23:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 23.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:25.000334"
+    },
+    {
+      "entry_id": "e1046",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 20:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 20.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:25.000363"
+    },
+    {
+      "entry_id": "e1047",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 19:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 19.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:25.000389"
+    },
+    {
+      "entry_id": "e1048",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 22:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 22.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:25.000425"
+    },
+    {
+      "entry_id": "e1049",
+      "anomaly_type": "out_of_hours",
+      "severity": "low",
+      "title": "Entry logged outside school hours",
+      "description": "Time: 22:00 (school hours: 7:00-17:00)",
+      "affected_fields": [
+        "time"
+      ],
+      "expected_range": [
+        7.0,
+        17.0
+      ],
+      "actual_value": 22.0,
+      "confidence": 0.6,
+      "suggested_action": "Verify time - may be after-school activity or data entry error",
+      "timestamp": "2026-12-17T11:33:25.000470"
+    },
+    {
+      "entry_id": "e1007",
+      "anomaly_type": "unusual_combo",
+      "severity": "low",
+      "title": "Single waste type segregation: plastic only",
+      "description": "Only plastic (85.6 kg) recorded - verify other categories",
+      "affected_fields": [
+        "plasticKg",
+        "organicKg",
+        "metalKg"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.5,
+      "suggested_action": "Confirm if other waste categories were truly zero",
+      "timestamp": "2026-12-17T11:33:25.000940"
+    },
+    {
+      "entry_id": "e1031",
+      "anomaly_type": "unusual_combo",
+      "severity": "low",
+      "title": "Single waste type segregation: plastic only",
+      "description": "Only plastic (62.5 kg) recorded - verify other categories",
+      "affected_fields": [
+        "plasticKg",
+        "organicKg",
+        "metalKg"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.5,
+      "suggested_action": "Confirm if other waste categories were truly zero",
+      "timestamp": "2026-12-17T11:33:25.001751"
+    },
+    {
+      "entry_id": "e1033",
+      "anomaly_type": "unusual_combo",
+      "severity": "low",
+      "title": "Single waste type segregation: plastic only",
+      "description": "Only plastic (73.7 kg) recorded - verify other categories",
+      "affected_fields": [
+        "plasticKg",
+        "organicKg",
+        "metalKg"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.5,
+      "suggested_action": "Confirm if other waste categories were truly zero",
+      "timestamp": "2026-12-17T11:33:25.001824"
+    },
+    {
+      "entry_id": "e1040",
+      "anomaly_type": "unusual_combo",
+      "severity": "low",
+      "title": "Single waste type segregation: plastic only",
+      "description": "Only plastic (97.5 kg) recorded - verify other categories",
+      "affected_fields": [
+        "plasticKg",
+        "organicKg",
+        "metalKg"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.5,
+      "suggested_action": "Confirm if other waste categories were truly zero",
+      "timestamp": "2026-12-17T11:33:25.002117"
+    },
+    {
+      "entry_id": "e1046",
+      "anomaly_type": "unusual_combo",
+      "severity": "low",
+      "title": "Single waste type segregation: plastic only",
+      "description": "Only plastic (90.1 kg) recorded - verify other categories",
+      "affected_fields": [
+        "plasticKg",
+        "organicKg",
+        "metalKg"
+      ],
+      "expected_range": [
+        0,
+        0
+      ],
+      "actual_value": 0,
+      "confidence": 0.5,
+      "suggested_action": "Confirm if other waste categories were truly zero",
+      "timestamp": "2026-12-17T11:33:25.002453"
+    }
+  ]
+}

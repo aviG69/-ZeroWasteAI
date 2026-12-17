@@ -1,0 +1,59 @@
+# Zero Waste Initiative - AI Project Dependencies
+# Class 11 AI Project (CBSE 417)
+
+# Core ML/DL Frameworks
+# Note: TensorFlow 2.x doesn't support Python 3.14 yet
+# Using CPU-compatible versions; adjust based on Python version
+tensorflow-cpu>=2.15.0
+keras>=2.15.0
+torch>=2.2.0
+torchvision>=0.17.0
+
+# Data Science Stack
+numpy>=1.24.0
+pandas>=2.1.0
+scikit-learn>=1.3.0
+scipy>=1.11.0
+
+# Time Series Forecasting
+prophet>=1.1.5
+statsmodels>=0.14.0
+
+# Computer Vision
+opencv-python>=4.8.0
+Pillow>=10.0.0
+albumentations>=1.3.0
+
+# Firebase Integration
+firebase-admin>=6.2.0
+google-cloud-firestore>=2.13.0
+
+# Web Framework (API Server)
+fastapi>=0.104.0
+uvicorn>=0.24.0
+pydantic>=2.5.0
+python-multipart>=0.0.6
+
+# Utilities
+requests>=2.31.0
+python-dotenv>=1.0.0
+tqdm>=4.66.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+plotly>=5.17.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Jupyter (for notebooks)
+jupyter>=1.0.0
+ipykernel>=6.27.0
+nbformat>=5.9.0
+
+# Model Export (TensorFlow.js) - optional, may not work with Python 3.14
+# tensorflowjs>=4.10.0
+
+# Optional: ONNX export
+onnx>=1.15.0
+onnxruntime>=1.17.0

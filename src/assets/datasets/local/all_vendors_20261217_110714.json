@@ -1,0 +1,65 @@
+[
+  {
+    "id": "9876543210_v10",
+    "name": "Eco Waste Solutions",
+    "email": "vendor1@example.com",
+    "phone": "9999999990",
+    "address": "Industrial Area, City 1",
+    "confirmed": true,
+    "confirmedAt": "2026-11-26T11:07:14.166813"
+  },
+  {
+    "id": "9876543210_v11",
+    "name": "Eco Waste Solutions",
+    "email": "vendor2@example.com",
+    "phone": "9999999991",
+    "address": "Industrial Area, City 2",
+    "confirmed": true,
+    "confirmedAt": "2026-11-20T11:07:14.166828"
+  },
+  {
+    "id": "9876543210_v12",
+    "name": "Green Earth Recycling",
+    "email": "vendor3@example.com",
+    "phone": "9999999992",
+    "address": "Industrial Area, City 3",
+    "confirmed": true,
+    "confirmedAt": "2026-12-08T11:07:14.166842"
+  },
+  {
+    "id": "9876543210_v13",
+    "name": "Eco Waste Solutions",
+    "email": "vendor4@example.com",
+    "phone": "9999999993",
+    "address": "Industrial Area, City 4",
+    "confirmed": true,
+    "confirmedAt": "2026-12-12T11:07:14.166851"
+  },
+  {
+    "id": "9876543211_v10",
+    "name": "Green Earth Recycling",
+    "email": "vendor1@example.com",
+    "phone": "9999999990",
+    "address": "Industrial Area, City 1",
+    "confirmed": true,
+    "confirmedAt": "2026-12-13T11:07:14.182584"
+  },
+  {
+    "id": "9876543211_v11",
+    "name": "Green Earth Recycling",
+    "email": "vendor2@example.com",
+    "phone": "9999999991",
+    "address": "Industrial Area, City 2",
+    "confirmed": true,
+    "confirmedAt": "2026-11-23T11:07:14.182596"
+  },
+  {
+    "id": "9876543211_v12",
+    "name": "Green Cycle Recyclers",
+    "email": "vendor3@example.com",
+    "phone": "9999999992",
+    "address": "Industrial Area, City 3",
+    "confirmed": true,
+    "confirmedAt": "2026-12-16T11:07:14.182604"
+  }
+]
