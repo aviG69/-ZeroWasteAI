@@ -135,10 +135,10 @@ The AI features integrate with the existing Zero Waste Initiative web app:
 │ (Data Entry)│     │  Realtime DB │     │ (Training)  │
 └─────────────┘     └──────────────┘     └──────┬──────┘
                                                  │
-                    ┌──────────────┐             │
-                    │   Web App    │◀────────────┘
-                    │ (AI Insights)│
-                    └──────────────┘
+                        ┌──────────────┐         │
+                        │   Web App    │◀────────┘
+                        │ (AI Insights)│
+                        └──────────────┘
 ```
 
 ---
